@@ -19,7 +19,7 @@ body{margin:0;font-family:'Noto Sans',sans-serif}
 .lib-ctl button{border:1px solid var(--primary-colour);background:#fff;color:var(--primary-colour);border-radius:999px;padding:.25rem .8rem;cursor:pointer;font:inherit}
 .lib-ctl button.is-on{background:var(--primary-colour);color:#fff}
 .lib-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:1.5rem;max-width:1200px;margin:1rem auto;padding:0 1rem;align-items:start}
-.lib-nav{position:sticky;top:.75rem;font-size:.95rem}
+.lib-nav{position:sticky;top:calc(var(--thinqi-navbar-height,95px) + .75rem);font-size:.95rem}
 #page-container .lib-nav ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
 .lib-nav a{display:inline-block;padding:.3rem .6rem;background:#f3f5fa;border-radius:8px;text-decoration:none;color:var(--primary-colour)}
 .lib-nav .cnt{font-size:.8rem;color:#555}
@@ -40,12 +40,6 @@ body{margin:0;font-family:'Noto Sans',sans-serif}
 .stage{border:1px dashed #bbb;border-radius:10px;padding:1rem;background:#fff;overflow:auto}
 .stage.content-column{margin:0}
 #page-container .mock-new{outline:none;margin-top:0}#page-container .mock-new::before{display:none}
-#page-container .stage .cards-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;justify-content:stretch;container-type:inline-size}
-#page-container .stage .cards-grid .card{font-size:clamp(.68rem,2.7cqw,1rem);max-width:none}
-#page-container .stage .cards-grid .card div{min-height:11em;padding:.75em .75em 0}
-#page-container .stage .cards-grid .card div a{margin-bottom:1.25em}
-#page-container .stage .cards-grid .card p{flex-wrap:wrap;gap:.25em .75em}
-@media (max-width:480px){#page-container .stage .cards-grid{grid-template-columns:1fr}#page-container .stage .cards-grid .card{font-size:1rem;max-width:320px;margin-inline:auto}}
 .stage-frame{padding:0;overflow:hidden}
 .stage-frame iframe{width:100%;border:0;display:block}
 .blk-b{margin:.5rem 0 0}.src{border:1px solid #666;background:#fff;border-radius:6px;padding:.2rem .7rem;cursor:pointer;font:inherit;font-size:.85rem}
