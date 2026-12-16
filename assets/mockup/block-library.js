@@ -42,6 +42,21 @@
     });
   }
   drawPlaceholders();
+  const bar = document.querySelector(".lib-bar");
+  const head = document.querySelector(".mock-site-header");
+  const setBarHeight = () => {
+    document.documentElement.style.setProperty(
+      "--lib-head-h",
+      head.offsetHeight + "px",
+    );
+    document.documentElement.style.setProperty(
+      "--lib-bar-h",
+      bar.offsetHeight + "px",
+    );
+  };
+  new ResizeObserver(setBarHeight).observe(bar);
+  new ResizeObserver(setBarHeight).observe(head);
+  setBarHeight();
   if (window.matchMedia("(max-width: 1000px)").matches) {
     document.querySelector(".lib-legend").open = false;
   }
