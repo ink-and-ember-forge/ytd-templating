@@ -1,11 +1,11 @@
-// Mockup-only behaviour for the block library page: filters, theme switch and the "view HTML" panels.
+// Mockup-only behaviour for the block library page: filters and the "view HTML" panels.
 (function () {
-  function ph(a) {
+  function ph(a, colour) {
     var p = a.split("|"),
       l = p[0],
       w = +p[1],
       h = +p[2],
-      c = p[3];
+      c = colour;
     return (
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
@@ -33,9 +33,16 @@
       )
     );
   }
-  [].forEach.call(document.querySelectorAll("img[data-ph]"), function (i) {
-    i.src = ph(i.getAttribute("data-ph"));
-  });
+  function drawPlaceholders() {
+    var colour = getComputedStyle(
+      document.getElementById("page-container"),
+    ).getPropertyValue("--primary-colour");
+    [].forEach.call(document.querySelectorAll("img[data-ph]"), function (i) {
+      i.src = ph(i.getAttribute("data-ph"), colour.trim());
+    });
+  }
+  drawPlaceholders();
+  document.addEventListener("mock-themechange", drawPlaceholders);
   var q = document.getElementById("lib-q"),
     tp = document.getElementById("lib-tpl"),
     st = "all";
@@ -74,15 +81,6 @@
         x.classList.toggle("is-on", x === b);
       });
       apply();
-    });
-  });
-  [].forEach.call(document.querySelectorAll("[data-theme]"), function (b) {
-    b.addEventListener("click", function () {
-      var pc = document.getElementById("page-container");
-      pc.className = b.dataset.theme;
-      [].forEach.call(document.querySelectorAll("[data-theme]"), function (x) {
-        x.classList.toggle("is-on", x === b);
-      });
     });
   });
   [].forEach.call(document.querySelectorAll(".src"), function (b) {

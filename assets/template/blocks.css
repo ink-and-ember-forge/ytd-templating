@@ -78,30 +78,64 @@
   color: var(--secondary-text-colour);
   margin-top: 0;
 }
+/* Events: each event is one contained card. The whole card is the link (the title), and "Details" is a label inside it. */
 #page-container .event-list {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  max-width: 640px;
 }
 #page-container .event-list li {
-  display: grid;
-  grid-template-columns: 70px 1fr auto;
+  position: relative;
+  display: flex;
   gap: 1rem;
   align-items: center;
-  border-bottom: 1px solid var(--tile-border-colour);
-  padding: 0.5rem 0;
+  border: 1px solid var(--tile-border-colour);
+  border-radius: 10px;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  box-shadow: 0 4px 8px
+    color-mix(in srgb, var(--shadow-colour) 25%, transparent);
+  transition: 0.2s;
+}
+#page-container .event-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 8px 12px 29px -3px
+    color-mix(in srgb, var(--shadow-colour) 40%, transparent);
+}
+#page-container .event-list li:has(.stretched-link:focus-visible) {
+  outline: 3px solid var(--focus-ring-colour);
+  outline-offset: 3px;
 }
 #page-container .event__date {
+  flex: none;
+  width: 4rem;
   display: grid;
   text-align: center;
   background: var(--primary-colour);
-  color: #fff;
+  color: var(--text-on-primary);
   border-radius: 10px;
-  padding: 0.25rem;
+  padding: 0.4rem 0.25rem;
 }
 #page-container .event__body {
   display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+#page-container .event__body > a {
+  color: var(--card-text-colour);
+  text-decoration: none;
+}
+#page-container .event__cta {
+  margin-top: 0.25rem;
+  font-weight: 600;
+  color: var(--primary-colour);
+}
+#page-container .event__cta i {
+  transition: 0.2s;
+}
+#page-container .event-list li:hover .event__cta i {
+  transform: translateX(3px);
 }
 #page-container .filter-bar {
   display: grid;
@@ -261,4 +295,18 @@
 }
 #page-container .slim-cards {
   grid-auto-rows: 1fr;
+}
+
+/* Slim cards lift and gain a deeper shadow on hover, like the full resource cards. */
+#page-container .slim-cards .slim-card {
+  transition: 0.2s;
+}
+#page-container .slim-cards .slim-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 8px 12px 29px -3px
+    color-mix(in srgb, var(--shadow-colour) 40%, transparent);
+}
+#page-container .slim-cards .slim-card:has(.stretched-link:focus-visible) {
+  outline: 3px solid var(--focus-ring-colour);
+  outline-offset: 3px;
 }

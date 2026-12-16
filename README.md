@@ -14,7 +14,7 @@ The pages are mockups only: placeholder content, not connected to any live page,
 | `assets/template/blocks.css` | Blocks and template layouts prototyped in these mockups, loaded after `template.css`. Not part of the base template. |
 | `assets/mockup/` | Packaging only: `mockup.css` (floating tag, fake header, gallery styles), `mockup.js`, `block-library.js`, favicon. |
 | `assets/placeholders/` | Placeholder images referenced by the pages. |
-| `shell/header.html` | The fake platform header bar, stamped into pages by `scripts/build.mjs`. |
+| `shell/header.html` | The fake platform header bar, including the theme switcher, stamped into pages by `scripts/build.mjs`. |
 | `scripts/` | `build.mjs`, `check.mjs` and `sync-template.mjs` (Node 22, no dependencies). |
 | `docs/` | Authoring rules and the sync workflow. |
 
@@ -31,6 +31,10 @@ node scripts/check.mjs --online # as above, plus compare CDN integrity hashes wi
 The same checks run on every pull request (`.github/workflows/checks.yml`).
 
 To preview locally, serve the repo root with any static server, for example `python3 -m http.server`, and open `index.html`.
+
+## Theme switcher
+
+Every template page has a Y Ty Dysgu / Gwella switch in the fake platform header, outside the template. It changes the theme class on `#page-container`, swaps themed placeholder images (`-gwella.svg` / `-ytydysgu.svg` pairs), and remembers the choice for the browser session. It lives in `assets/mockup/mockup.js` and is not part of the template. The two copies of live pages (`collection-navigate.html`, `programme.html`) don't use the base template, so they don't have it.
 
 ## Conventions
 

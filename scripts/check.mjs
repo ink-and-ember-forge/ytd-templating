@@ -29,6 +29,9 @@ for (const rel of htmlFiles) {
   // Page-level requirements
   if (!/<meta name="robots" content="noindex/.test(html)) fail(`${rel}: missing noindex meta tag`);
   if (!/<link rel="icon"/.test(html)) fail(`${rel}: missing icon link`);
+  if (html.includes("assets/template/template.css") && !html.includes("<!-- shell:header -->")) {
+    fail(`${rel}: template pages need the shell:header markers (they carry the theme switcher)`);
+  }
   if (/href="#"/.test(html)) fail(`${rel}: bare href="#"; use href="#placeholder" for a placeholder link`);
 
   // External scripts and stylesheets need integrity hashes
@@ -65,7 +68,10 @@ for (const rel of htmlFiles.filter((f) => f.startsWith("pages/"))) {
   if (!gallery.includes(`href="${rel}"`)) fail(`index.html does not link to ${rel}`);
 }
 for (const name of fs.readdirSync(path.join(root, "assets/placeholders"))) {
-  if (!referencedFiles.has(`assets/placeholders/${name}`)) fail(`assets/placeholders/${name} is not used by any page`);
+  const variants = [name, name.replace(/-gwella\.svg$/, "-ytydysgu.svg"), name.replace(/-ytydysgu\.svg$/, "-gwella.svg")];
+  if (!variants.some((variant) => referencedFiles.has(`assets/placeholders/${variant}`))) {
+    fail(`assets/placeholders/${name} is not used by any page`);
+  }
 }
 
 // One base-template version everywhere
