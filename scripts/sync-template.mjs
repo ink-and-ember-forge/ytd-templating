@@ -30,7 +30,9 @@ if (cssVersion !== jsVersion) {
 fs.copyFileSync(cssSource, path.join(root, "assets/template/template.css"));
 fs.copyFileSync(jsSource, path.join(root, "assets/template/template.js"));
 
-const pages = fs.readdirSync(path.join(root, "pages")).map((f) => path.join("pages", f));
+const pages = ["pages", "library"].flatMap((dir) =>
+  fs.readdirSync(path.join(root, dir)).map((f) => path.join(dir, f)),
+);
 for (const rel of [...pages, "index.html"]) {
   const file = path.join(root, rel);
   const html = fs.readFileSync(file, "utf8");

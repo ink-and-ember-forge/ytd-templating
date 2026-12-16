@@ -12,9 +12,12 @@ const online = process.argv.includes("--online");
 const errors = [];
 const fail = (message) => errors.push(message);
 
+const PAGE_DIRS = ["pages", "library"];
 const htmlFiles = [
   "index.html",
-  ...fs.readdirSync(path.join(root, "pages")).filter((f) => f.endsWith(".html")).map((f) => `pages/${f}`),
+  ...PAGE_DIRS.flatMap((dir) =>
+    fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(".html")).map((f) => `${dir}/${f}`),
+  ),
 ];
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 const idsIn = (html) => new Set([...html.matchAll(/\sid=["']([^"']+)["']/g)].map((m) => m[1]));
@@ -29,6 +32,9 @@ for (const rel of htmlFiles) {
   // Page-level requirements
   if (!/<meta name="robots" content="noindex/.test(html)) fail(`${rel}: missing noindex meta tag`);
   if (!/<link rel="icon"/.test(html)) fail(`${rel}: missing icon link`);
+  if (html.includes("assets/template/template.css") && !/<!-- shell:[\w-]*header -->/.test(html)) {
+    fail(`${rel}: pages using the base template need a shell header (it carries the theme switcher)`);
+  }
   if (/href="#"/.test(html)) fail(`${rel}: bare href="#"; use href="#placeholder" for a placeholder link`);
 
   // External scripts and stylesheets need integrity hashes
@@ -59,13 +65,16 @@ for (const rel of htmlFiles) {
   }
 }
 
-// Every page is linked from the gallery, every placeholder image is used
+// Every page and the library are linked from the gallery, every placeholder image is used
 const gallery = read("index.html");
-for (const rel of htmlFiles.filter((f) => f.startsWith("pages/"))) {
+for (const rel of htmlFiles.filter((f) => f !== "index.html")) {
   if (!gallery.includes(`href="${rel}"`)) fail(`index.html does not link to ${rel}`);
 }
 for (const name of fs.readdirSync(path.join(root, "assets/placeholders"))) {
-  if (!referencedFiles.has(`assets/placeholders/${name}`)) fail(`assets/placeholders/${name} is not used by any page`);
+  const variants = [name, name.replace(/-gwella\.svg$/, "-ytydysgu.svg"), name.replace(/-ytydysgu\.svg$/, "-gwella.svg")];
+  if (!variants.some((variant) => referencedFiles.has(`assets/placeholders/${variant}`))) {
+    fail(`assets/placeholders/${name} is not used by any page`);
+  }
 }
 
 // One base-template version everywhere
