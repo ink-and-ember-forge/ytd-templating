@@ -224,46 +224,38 @@
   }
 }
 
-/* Cards: course and resource cards are 3 across in the accordion template. Cards shrink with the row (text, padding and height scale with the row width), so the proportions stay the same. 2 across on tablets, 1 across on phones. */
-#page-container .accordion-body .cards-grid,
-#page-container #related .cards-grid {
+/* Cards: course and resource cards are 3 across wherever they appear. Cards shrink with the row (text, padding and height scale with the row width), so the proportions stay the same. 2 across on tablets, 1 across on phones. */
+#page-container .content-body .cards-grid {
   grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
   justify-content: stretch;
   container-type: inline-size;
 }
-#page-container .accordion-body .cards-grid .card,
-#page-container #related .cards-grid .card {
+#page-container .content-body .cards-grid .card {
   font-size: clamp(0.68rem, 2.7cqw, 1rem);
   max-width: none;
 }
-#page-container .accordion-body .cards-grid .card div,
-#page-container #related .cards-grid .card div {
+#page-container .content-body .cards-grid .card div {
   min-height: 11em;
   padding: 0.75em 0.75em 0;
 }
-#page-container .accordion-body .cards-grid .card div a,
-#page-container #related .cards-grid .card div a {
+#page-container .content-body .cards-grid .card div a {
   margin-bottom: 1.25em;
 }
-#page-container .accordion-body .cards-grid .card p,
-#page-container #related .cards-grid .card p {
+#page-container .content-body .cards-grid .card p {
   flex-wrap: wrap;
   gap: 0.25em 0.75em;
 }
 @media (max-width: 768px) {
-  #page-container .accordion-body .cards-grid,
-  #page-container #related .cards-grid {
+  #page-container .content-body .cards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (max-width: 480px) {
-  #page-container .accordion-body .cards-grid,
-  #page-container #related .cards-grid {
+  #page-container .content-body .cards-grid {
     grid-template-columns: 1fr;
   }
-  #page-container .accordion-body .cards-grid .card,
-  #page-container #related .cards-grid .card {
+  #page-container .content-body .cards-grid .card {
     font-size: 1rem;
     max-width: 320px;
     margin-inline: auto;
