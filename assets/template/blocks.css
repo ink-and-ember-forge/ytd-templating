@@ -335,14 +335,12 @@
   }
 }
 
-/* Navigation tiles: the hovered (or keyboard-focused) tile lifts, gets a primary-coloured ring and tints its background, so it is clear which tile you are on. The image zoom and underline change come from the tile's own CSS. */
+/* Navigation tiles: the hovered (or keyboard-focused) tile lifts, gets a deeper shadow and tints its background, so it is clear which tile you are on. The image zoom and underline change come from the tile's own CSS. */
 @media (hover: hover) and (pointer: fine) {
   #page-container .navigation-card-anchor:hover .navigation-tile {
     transform: translateY(-4px);
-    box-shadow:
-      0 0 0 3px var(--primary-colour),
-      8px 14px 28px -4px
-        color-mix(in srgb, var(--shadow-colour) 35%, transparent);
+    box-shadow: 8px 14px 28px -4px
+      color-mix(in srgb, var(--shadow-colour) 40%, transparent);
     background-color: var(--secondary-colour);
   }
 }
