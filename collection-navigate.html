@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en-GB">
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" >
+<title data-site-name="HEIW">Find Your Pathway - HEIW</title>
+<style>
+/* GWELLA PAGE — base styling.
+   Every block's own CSS (generated from a tab in this tool) gets
+   pasted INSIDE the #page-container { ... } block below, alongside
+   these rules — not as a separate rule outside it.
+
+   --thinqi-navbar-height and --anchor-section-offset are both set
+   dynamically by the Base JS (download it too) — it measures thinqi's
+   real navbar (and an optional subnav) at runtime rather than guessing
+   at a breakpoint. This file only ever READS these with a fallback
+   (var(--thinqi-navbar-height, 95px), var(--anchor-section-offset, 145px))
+   — it must never redeclare/override them locally, or the real
+   measured values get silently ignored. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body > main > article.plain-text {
+  overflow: visible !important;
+}
+
+#page-container {
+  --heading-1: 1.625rem;
+  --heading-2: 1.375rem;
+  --heading-3: 1.125rem;
+  --numbered-subheading: 20px;
+
+  --navy: #325083;
+  --green: #00917f;
+  --burgundy: #a3195b;
+  --light-grey: #f1f1f1;
+  --dark-grey: #545454;
+
+  --bs-font-sans-serif: "Noto Sans", "Noto Sans Arabic", sans-serif;
+  --bs-body-font-family: "Noto Sans", "Noto Sans Arabic", sans-serif;
+
+  margin-top: var(--thinqi-navbar-height, 95px);
+  line-height: 160%;
+  background-color: white !important;
+  font-family: var(--bs-font-sans-serif) !important;
+
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  p {
+    margin-block: 1em;
+  }
+
+  ul {
+    list-style-type: disc;
+    padding-left: 40px;
+  }
+
+  li {
+    line-height: 1.5em;
+  }
+
+  section {
+    /* padding-bottom (20px) + next section's padding-top (20px) + the
+       H2's own margin-top (24px, from the shared heading rule below)
+       = 64px total gap between sections, as specified. Padding is what
+       makes this work — it stops the H2's margin from collapsing across
+       the section boundary the way it would if this were plain margin. */
+    padding-block: 1.25rem;
+    scroll-margin-top: var(--anchor-section-offset, 145px);
+  }
+
+  i {
+    /* Intentionally no margin/weight override — icons should sit inline
+       with their surrounding text or button, not inherit heading spacing. */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-weight: bold;
+    margin-block: 1.5rem;
+    /* Covers the case where a ToC link (or any anchor) points directly
+       at a heading's own id rather than a wrapping <section id="...">
+       — same buffer either way, so the target isn't hidden under the
+       navbar regardless of which element the id actually sits on. */
+    scroll-margin-top: var(--anchor-section-offset, 145px);
+  }
+
+  a {
+    color: var(--burgundy);
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .standard-container {
+    max-width: 860px;
+    margin-inline: auto;
+
+    @media (max-width: 1200px) {
+      max-width: 750px;
+    }
+
+    @media (max-width: 768px) {
+      max-width: 100%;
+      padding-inline: 1.2rem;
+    }
+  }
+
+  .content-column {
+    h2 {
+      font-size: var(--heading-2);
+      font-weight: bold;
+      margin-block: 1.5rem;
+    }
+
+    h3 {
+      font-size: var(--heading-3);
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    @media (max-width: 768px) {
+      display: contents;
+    }
+  }
+
+  .burgundy {
+    color: var(--burgundy);
+  }
+
+  .button-icon {
+    margin-left: 0.25rem;
+  }
+
+  #breadcrumb-nav {
+    padding: 1rem;
+
+    #breadcrumb-nav__list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      gap: 0.4rem;
+
+      li:not(:last-child)::after {
+        content: "|";
+        margin-left: 0.5rem;
+        color: var(--dark-grey);
+      }
+
+      li:last-child {
+        color: var(--dark-grey);
+      }
+    }
+
+    a {
+      color: var(--burgundy);
+      text-decoration: underline;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+
+  .header {
+    width: 100%;
+  }
+
+  #header-img {
+    width: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+
+    @media (max-width: 576px) {
+      object-fit: contain;
+    }
+  }
+
+  #header-h1 {
+    font-size: var(--heading-1);
+    color: var(--navy);
+    line-height: 120%;
+    font-weight: bold;
+    margin-block: 1.5rem;
+
+    @media (max-width: 768px) {
+      order: 1;
+    }
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 2rem;
+    align-items: start;
+    padding-inline: 1rem;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  .content-body {
+    margin-top: 1rem;
+
+    /* section/.timestamp themselves are never direct grid items — they
+       live inside .content-body, which is what actually gets flattened
+       into the grid (only .content-column gets display:contents, not
+       .content-body too). The order has to live on .content-body itself,
+       or it defaults to order:0 and jumps ahead of the title/at-a-glance/
+       ToC, which order 1–3 above are trying to place ahead of it. */
+    @media (max-width: 768px) {
+      order: 4;
+    }
+  }
+
+  #table-of-contents {
+    position: sticky;
+    top: 110px;
+
+    @media (max-width: 768px) {
+      order: 3;
+      padding-top: 0;
+      position: relative;
+      top: 0;
+    }
+
+    #table-of-contents-heading {
+      border-radius: 20px;
+      background-color: var(--navy);
+      color: white;
+      padding: 5px;
+      text-align: center;
+      font-weight: 400;
+      line-height: 1.5;
+      font-size: 1.2em;
+      margin-block: 1.5rem 0.75em;
+    }
+
+    ul {
+      padding-left: 0;
+    }
+
+    li {
+      list-style: none;
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid var(--green);
+      margin-left: 0;
+
+      &:hover {
+        background-color: var(--light-grey);
+      }
+
+      & + li {
+        margin-top: 1rem;
+      }
+    }
+
+    .toc-link {
+      color: var(--burgundy);
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+
+  .timestamp {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--dark-grey);
+    padding-inline: 1rem;
+  }
+
+  .back-to-top {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: var(--burgundy);
+    font-weight: bold;
+    padding: 0.5rem 0.8rem;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 99;
+
+    & > img {
+      width: 30px;
+    }
+  }
+
+  /* ============================================================
+     FIND YOUR PATHWAY — page-specific rules below.
+
+     .main-grid override is required: this page has no table-of-
+     contents nav, so without this override the single .content-column
+     child gets auto-placed into just the narrow first (1fr) track of
+     the two-column grid above, leaving the wide (3fr) track empty —
+     exactly the "everything squeezed into a quarter of the page"
+     symptom seen when this was missing. Same specificity as the
+     .main-grid rule above (one class each); this wins because it
+     comes later in the file.
+     ============================================================ */
+
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Widens this page's content beyond the default 860px cap, so the
+     two-column programme card grid gets more room per card — less
+     text wrapping, shorter cards. Mirrors the original rule's own
+     breakpoints (750px at ≤1200px, full-width at ≤768px) so this
+     doesn't accidentally win at narrower viewports where those
+     values were intentional — it only widens things beyond 1200px. */
+  .standard-container {
+    max-width: 1100px;
+
+    @media (max-width: 1200px) {
+      max-width: 750px;
+    }
+
+    @media (max-width: 768px) {
+      max-width: 100%;
+    }
+  }
+
+  .page-intro {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 3rem;
+    padding-block: 1.5rem 0.5rem;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+
+    .page-intro__text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .page-intro__image {
+      flex: 0 0 380px;
+
+      @media (max-width: 768px) {
+        flex: none;
+        width: 100%;
+      }
+
+      img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: 12px;
+        display: block;
+      }
+    }
+  }
+
+  .pathway-filters {
+    .pathway-filters__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+
+      h2 {
+        color: var(--burgundy);
+        margin: 0;
+      }
+    }
+
+    .pathway-filters__toggle {
+      background: none;
+      border: 1px solid #d7d2c8;
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark-grey);
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--burgundy);
+        color: var(--burgundy);
+      }
+    }
+
+    .pathway-filters__panel {
+      background-color: var(--light-grey);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    .pathway-filters__row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.25rem;
+
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+  .pathway-filter-field {
+    position: relative;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #d7d2c8;
+      border-radius: 8px;
+      background: #fff;
+      color: #1a1a1a;
+    }
+  }
+
+  .pathway-info-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--burgundy);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+  }
+
+  .pathway-info-callout {
+    position: absolute;
+    z-index: 5;
+    bottom: calc(100% + 0.3rem);
+    left: 0;
+    width: 260px;
+    background: #fff;
+    border: 1px solid var(--burgundy);
+    border-radius: 10px;
+    padding: 1rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    strong {
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .pathway-filters__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 1.25rem;
+
+    input {
+      width: auto;
+      accent-color: var(--burgundy);
+    }
+  }
+
+  .pathway-filters__actions {
+    display: flex;
+    gap: 1rem;
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  }
+
+  .pathway-filters__apply {
+    background: var(--burgundy);
+    color: #fff;
+    border: 1px solid var(--burgundy);
+
+    &:hover {
+      background: #7f1447;
+    }
+  }
+
+  .pathway-filters__clear {
+    background: #fff;
+    color: #1a1a1a;
+    border: 1px solid #d7d2c8;
+
+    &:hover {
+      border-color: var(--dark-grey);
+    }
+  }
+
+  .pathway-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pathway-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+
+    .pathway-card__img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pathway-card__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem 1.5rem;
+
+      h3 {
+        margin: 0 0 0.5rem;
+      }
+
+      p {
+        margin: 0 0 1rem;
+      }
+    }
+
+    .pathway-card__meta {
+      list-style: none;
+      padding: 0;
+      margin: auto 0 1.25rem;
+
+      li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        font-size: 0.9rem;
+        line-height: 1.4;
+
+        & + li {
+          margin-top: 0.4rem;
+        }
+
+        i {
+          color: var(--burgundy);
+          width: 1rem;
+          text-align: center;
+          margin-top: 0.15rem;
+        }
+      }
+    }
+
+    .pathway-card__button {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--burgundy);
+      color: #fff !important;
+      font-weight: 700;
+      text-decoration: underline;
+      padding: 0.6rem 1.5rem;
+      border-radius: 10px;
+
+      &:hover {
+        background: #7f1447;
+        text-decoration: none;
+      }
+    }
+  }
+
+  /* ============================================================
+     PLACE NEW BLOCK CSS ABOVE THIS LINE
+     (still inside this #page-container block — every block's CSS
+     nests in here, never as a separate rule of its own)
+     ============================================================ */
+}
+
+/* Banner cap: banner images are never taller than 250px; width stays responsive */
+#page-container .page-intro__image img{max-height:250px;width:100%;object-fit:cover}
+</style>
+	</head>
+<body>
+<div style="position:fixed;top:0;left:0;right:0;height:95px;background:#fff;border-bottom:1px solid #d3d3d3;z-index:50;display:flex;align-items:center;justify-content:center;font:13px sans-serif;color:#777">Platform header (not part of the template) &middot; mockup only</div>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" /><!-- Bundle JS (includes Popper.js — required for tooltips) --><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script><div id="page-container">  <!-- Breadcrumb -->  <nav aria-label="breadcrumb" id="breadcrumb-nav">    <ol id="breadcrumb-nav__list">      <li><a href="#">Home</a></li>      <li>Find your pathway</li>    </ol>  </nav>  <!-- NEW header variant: two-column intro (title + text left, inset       image right) instead of the usual full-width banner. Replaces       <header class="header"><img id="header-img" /></header> entirely       for this page — same position (between breadcrumb and <main>),       different treatment. -->  <div class="page-intro standard-container">    <div class="page-intro__text">      <h1 id="header-h1">Find your pathway</h1>      <p>Discover the available leadership and management programmes and be a catalyst for change in our team and organisation.</p>      <p>Utilise the filters to find the right opportunity for you.</p>    </div>    <div class="page-intro__image">      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27600%27%20viewBox%3D%270%200%20800%20600%27%3E%3Crect%20width%3D%27800%27%20height%3D%27600%27%20fill%3D%27%239a9fa6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20fill%3D%27%23ffffff%27%20font-family%3D%27sans-serif%27%20font-size%3D%2766%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20opacity%3D%27.95%27%3EHero%20image%3C/text%3E%3C/svg%3E" alt="" />    </div>  </div>  <main class="main-grid standard-container">    <div class="content-column">      <div class="content-body">        <!-- Filter panel. Apply/Clear and the dropdowns are visual only             for now — no real filtering logic wired up yet, per the             agreed scope. The Hide/Show toggle and the Leadership Level             info callout ARE real, wired up in the JS. -->        <section class="pathway-filters">          <div class="pathway-filters__header">            <h2>Filters</h2>            <button type="button" class="pathway-filters__toggle" id="pathway-filters-toggle" aria-expanded="true" aria-controls="pathway-filters-panel">              Hide filters            </button>          </div>          <div class="pathway-filters__panel" id="pathway-filters-panel">            <div class="pathway-filters__row">              <div class="pathway-filter-field">                <label for="filter-leadership-level">                  Leadership Level                  <button type="button" class="pathway-info-toggle" aria-label="More information about leadership level" aria-expanded="false" aria-controls="leadership-level-info">                    <i class="fa-solid fa-circle-info"></i>                  </button>                </label>                <div class="pathway-info-callout" id="leadership-level-info" hidden>                  <strong>Unsure what is your leadership level?</strong>                  Learn more about the <a href="#">Leadership and Management Framework</a>.                </div>                <select id="filter-leadership-level">                  <option value="">Any</option>                  <option value="foundation">Foundation</option>                  <option value="new-and-first-line-managers-and-leaders">New and First-line Managers and Leaders</option>                  <option value="mid-level-managers-and-leaders">Mid-level Managers and Leaders</option>                  <option value="senior-managers-and-leaders">Senior Managers and Leaders</option>                  <option value="executive-managers-and-leaders">Executive Managers and Leaders</option>                </select>              </div>              <div class="pathway-filter-field">                <label for="filter-staff-group">Your Staff Group</label>                <select id="filter-staff-group">                  <option value="">Any</option>                  <option value="allied-health-professional">Allied Health Professional</option>                  <option value="dental">Dental</option>                  <option value="digital">Digital</option>                  <option value="doctors">Doctors</option>                  <option value="doctors-in-training">Doctors In Training</option>                  <option value="general-practice">General Practice</option>                  <option value="healthcare-science">Healthcare Science</option>                  <option value="admin-and-clerical">Admin and Clerical</option>                  <option value="education-and-training">Education and Training</option>                  <option value="nursing-and-midwifery">Nursing and Midwifery</option>                  <option value="optometry">Optometry</option>                  <option value="people-profession-workforce-and-od">People Profession/Workforce and OD</option>                  <option value="pharmacy">Pharmacy</option>                  <option value="physician-associate">Physician Associate</option>                  <option value="psychologist-therapist-and-counsellor">Psychologist, Therapist, and Counsellor</option>                  <option value="public-health">Public Health</option>                  <option value="social-care-manager">Social Care Manager</option>                  <option value="social-care-worker">Social Care Worker</option>                  <option value="social-care-local-authority">Social Care - Local Authority</option>                  <option value="support-worker">Support Worker</option>                </select>              </div>              <div class="pathway-filter-field">                <label for="filter-organisation">Your Organisation</label>                <select id="filter-organisation">                  <option value="">Any</option>                  <option value="aneurin-bevan-uhb">Aneurin Bevan UHB</option>                  <option value="betsi-cadwaladr-uhb">Betsi Cadwaladr UHB</option>                  <option value="cardiff-and-vale-uhb">Cardiff and Vale UHB</option>                  <option value="cwm-taf-morgannwg-uhb">Cwm Taf Morgannwg UHB</option>                  <option value="digital-health-and-care-wales">Digital Health and Care Wales</option>                  <option value="health-education-and-improvement-wales">Health Education and Improvement Wales</option>                  <option value="hywel-dda-uhb">Hywel Dda UHB</option>                  <option value="nhs-wales-shared-services-partnership">NHS Wales Shared Services Partnership</option>                  <option value="nhs-wales-performance-and-improvement">NHS Wales Performance and Improvement</option>                  <option value="powys-teaching-hb">Powys Teaching HB</option>                  <option value="public-health-wales">Public Health Wales</option>                  <option value="social-care-wales">Social Care Wales</option>                  <option value="swansea-bay-uhb">Swansea Bay UHB</option>                  <option value="velindre-nhs-trust">Velindre NHS Trust</option>                  <option value="welsh-ambulance-service-trust">Welsh Ambulance Service Trust</option>                </select>              </div>            </div>            <label class="pathway-filters__checkbox">              <input type="checkbox" id="filter-non-nhs" />              Include offers from non-NHS providers            </label>            <div class="pathway-filters__actions">              <button type="button" class="pathway-filters__apply">Apply filters</button>              <button type="button" class="pathway-filters__clear">Clear</button>            </div>          </div>        </section>        <!-- Programme cards. Metadata rows are a fixed six-field schema             for now (Audience, Level, Duration, Location, Eligibility,             Application deadline) — flagged as possibly becoming             flexible later, not built that way yet. -->        <!-- Filter metadata: one data-* attribute per filter field,             matching the dropdowns' option values above. Each is a             space-separated list, since a single programme can             legitimately match more than one value (e.g. open to both             clinical and non-clinical staff) — a future matching             script should treat this as "the card matches a filter if             ANY of its listed values equals the selected one", not an             exact-string match. data-non-nhs-provider is the one             exception — a single true/false flag, not a list, since a             programme has exactly one provider type. All organisation             values are listed explicitly for cards open to every             organisation, rather than using an implicit "unrestricted"             marker — per direct instruction. -->        <section class="pathway-cards-section">          <h2>Complete structured learning</h2>          <div class="pathway-cards-grid">            <!-- data-staff-group is an interpretive guess: "Clinical                 staff" doesn't correspond to one real taxonomy value,                 so this lists the groups that seem clinical-facing                 (doctors, doctors in training, nursing and midwifery,                 allied health, healthcare science) — worth confirming                 against the real programme once it exists; it may need                 to be broader (e.g. including dental, pharmacy,                 optometry, physician associate) or narrower. -->            <div class="pathway-card"              data-leadership-level="new-and-first-line-managers-and-leaders"              data-staff-group="doctors doctors-in-training nursing-and-midwifery allied-health-professional healthcare-science"              data-organisation="aneurin-bevan-uhb betsi-cadwaladr-uhb cardiff-and-vale-uhb cwm-taf-morgannwg-uhb digital-health-and-care-wales health-education-and-improvement-wales hywel-dda-uhb nhs-wales-shared-services-partnership nhs-wales-performance-and-improvement powys-teaching-hb public-health-wales swansea-bay-uhb velindre-nhs-trust welsh-ambulance-service-trust"              data-non-nhs-provider="false">              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27400%27%20viewBox%3D%270%200%20800%20400%27%3E%3Crect%20width%3D%27800%27%20height%3D%27400%27%20fill%3D%27%239a9fa6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20fill%3D%27%23ffffff%27%20font-family%3D%27sans-serif%27%20font-size%3D%2744%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20opacity%3D%27.95%27%3ECard%20image%3C/text%3E%3C/svg%3E" alt="" class="pathway-card__img" />              <div class="pathway-card__body">                <h3>3D Programme</h3>                <p>Develop your leadership skills and lead a real service improvement project, building the self-awareness, project skills, and NHS knowledge to drive meaningful change in patient care.</p>                <ul class="pathway-card__meta">                  <li><i class="fa-solid fa-user"></i> Clinical staff</li>                  <li><i class="fa-solid fa-gear"></i> New and First-Line Managers</li>                  <li><i class="fa-solid fa-clock"></i> 9 months</li>                  <li><i class="fa-solid fa-location-dot"></i> Hybrid</li>                  <li><i class="fa-solid fa-briefcase"></i> open to NHS Wales and Social Care Wales</li>                  <li><i class="fa-solid fa-laptop"></i> <strong>Applications close on Tuesday, 4th May</strong></li>                </ul>                <a href="#" class="pathway-card__button">Find out more</a>              </div>            </div>            <!-- "Foundation" now maps directly and exactly to the real                 Leadership Level taxonomy — the earlier placeholder-era                 guesswork about this one is resolved, not just patched.                 "All staff" lists every real staff-group value                 explicitly, matching the convention agreed for                 unrestricted organisation too. -->            <div class="pathway-card"              data-leadership-level="foundation"              data-staff-group="allied-health-professional dental digital doctors doctors-in-training general-practice healthcare-science admin-and-clerical education-and-training nursing-and-midwifery optometry people-profession-workforce-and-od pharmacy physician-associate psychologist-therapist-and-counsellor public-health social-care-manager social-care-worker social-care-local-authority support-worker"              data-organisation="aneurin-bevan-uhb betsi-cadwaladr-uhb cardiff-and-vale-uhb cwm-taf-morgannwg-uhb digital-health-and-care-wales health-education-and-improvement-wales hywel-dda-uhb nhs-wales-shared-services-partnership nhs-wales-performance-and-improvement powys-teaching-hb public-health-wales swansea-bay-uhb velindre-nhs-trust welsh-ambulance-service-trust"              data-non-nhs-provider="false">              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27400%27%20viewBox%3D%270%200%20800%20400%27%3E%3Crect%20width%3D%27800%27%20height%3D%27400%27%20fill%3D%27%239a9fa6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20fill%3D%27%23ffffff%27%20font-family%3D%27sans-serif%27%20font-size%3D%2744%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20opacity%3D%27.95%27%3ECard%20image%3C/text%3E%3C/svg%3E" alt="" class="pathway-card__img" />              <div class="pathway-card__body">                <h3>Emerging Leaders</h3>                <p>Take your first steps towards leadership and explore foundational skills, and compassionate-leadership mindset needed to support teams and deliver exemplary care.</p>                <ul class="pathway-card__meta">                  <li><i class="fa-solid fa-user"></i> All staff</li>                  <li><i class="fa-solid fa-gear"></i> Foundation</li>                  <li><i class="fa-solid fa-clock"></i> 1 month</li>                  <li><i class="fa-solid fa-location-dot"></i> Virtual</li>                  <li><i class="fa-solid fa-briefcase"></i> open to NHS Wales and Social Care Wales</li>                  <li><i class="fa-solid fa-laptop"></i> <strong>Applications close on Tuesday, 4th May</strong></li>                </ul>                <a href="#" class="pathway-card__button">Find out more</a>              </div>            </div>          </div>        </section>        <!-- Timestamp -->        <p class="timestamp">          Webpage last updated on [date].        </p>      </div>    </div>  </main>  <!-- Back to top -->  <button class="back-to-top" aria-label="Back to top">    <img      src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2748%27%20height%3D%2748%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20fill%3D%27%239a9fa6%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20fill%3D%27%23ffffff%27%20font-family%3D%27sans-serif%27%20font-size%3D%2714%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20opacity%3D%27.95%27%3EIcon%3C/text%3E%3C/svg%3E"      alt="chevron arrow icon facing up" />    <span>Back to Top</span>  </button></div>
+	    <script>
+// WARNING: this string contains a literal closing script tag further
+// down (escaped right before the closing backtick). If you ever edit
+// this, keep that escape — an unescaped closing tag here will silently
+// truncate THIS TOOL's own script block at that point, since the HTML
+// parser can't tell a closing tag inside a JS string apart from a real
+// one. Same risk applies to any future block whose generated output
+// might ever contain that literal text.
+// Dynamically calculate top margin + anchor offset for the page container.
+// Accounts for an optional #subnav element on top of thinqi's main navbar;
+// degrades safely if #subnav isn't present on a given page. ____________
+function updateScrollOffset() {
+  try {
+    const thinqiNavbar =
+      document.querySelector("div.app-chrome") ||
+      document.querySelector(".public-site-header");
+    const customSubnav = document.querySelector("#subnav");
+    const isMobile = window.innerWidth <= 768;
+    const thinqiNav_height = thinqiNavbar ? thinqiNavbar.offsetHeight : null;
+    const customSubnav_height = customSubnav ? customSubnav.offsetHeight : null;
+    let totalOffset = isMobile
+      ? thinqiNav_height
+      : thinqiNav_height + customSubnav_height;
+    if (!thinqiNav_height && !customSubnav_height) {
+      totalOffset = isMobile ? 137 : 145;
+    }
+    document.documentElement.style.setProperty(
+      "--anchor-section-offset",
+      totalOffset + "px",
+    );
+    const fallbackHeight = isMobile ? 137 : 95;
+    if (thinqiNav_height > 0) {
+      document.documentElement.style.setProperty(
+        "--thinqi-navbar-height",
+        thinqiNav_height + "px",
+      );
+    } else {
+      document.documentElement.style.setProperty(
+        "--thinqi-navbar-height",
+        fallbackHeight + "px",
+      );
+    }
+  } catch (error) {
+    console.log("updateScrollOffset failed", error);
+  }
+}
+window.addEventListener("DOMContentLoaded", updateScrollOffset);
+window.addEventListener("resize", updateScrollOffset);
+// Tooltips initialization ________
+const tooltipList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+const tooltipTriggerList = [].slice.call(tooltipList);
+tooltipTriggerList.forEach(
+  (el) =>
+    new bootstrap.Tooltip(el, {
+      container: el,
+    }),
+);
+// Back to top button ____________
+const backToTopBtn = document.querySelector(".back-to-top");
+if (backToTopBtn) {
+  window.addEventListener("scroll", () => {
+    const isTabletOrMobileView = window.innerWidth <= 768;
+    const threshold = isTabletOrMobileView
+      ? window.innerHeight
+      : window.innerHeight / 2;
+    backToTopBtn.style.display = window.scrollY < threshold ? "none" : "flex";
+  });
+  backToTopBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// FIND YOUR PATHWAY — page-specific JS ____________
+
+// Hide/show the filter panel
+(function () {
+  const toggleBtn = document.getElementById("pathway-filters-toggle");
+  const panel = document.getElementById("pathway-filters-panel");
+  if (!toggleBtn || !panel) return;
+
+  toggleBtn.addEventListener("click", () => {
+    const isHidden = panel.hasAttribute("hidden");
+    if (isHidden) {
+      panel.removeAttribute("hidden");
+      toggleBtn.textContent = "Hide filters";
+      toggleBtn.setAttribute("aria-expanded", "true");
+    } else {
+      panel.setAttribute("hidden", "");
+      toggleBtn.textContent = "Show filters";
+      toggleBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+})();
+
+// Leadership Level info callout — opens on click, closes on outside
+// click, Escape, or clicking the toggle again.
+(function () {
+  document.querySelectorAll(".pathway-info-toggle").forEach((btn) => {
+    const callout = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!callout) return;
+
+    function closeCallout() {
+      callout.setAttribute("hidden", "");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    function openCallout() {
+      callout.removeAttribute("hidden");
+      btn.setAttribute("aria-expanded", "true");
+    }
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isHidden = callout.hasAttribute("hidden");
+      if (isHidden) openCallout();
+      else closeCallout();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!callout.contains(e.target) && e.target !== btn) closeCallout();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeCallout();
+    });
+  });
+})();
+</script>
+<a href="index.html" style="position:fixed;bottom:12px;left:12px;z-index:99999;background:#222;color:#ffd37a;padding:6px 10px;border-radius:6px;font:12px sans-serif">All mockups</a></body>
+</html>
