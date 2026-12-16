@@ -135,3 +135,86 @@ body.gallery {
   outline: 3px solid #222;
   outline-offset: 2px;
 }
+
+/* The block library: a dark header so it never reads as a page template. */
+.mock-site-header--library {
+  background: #222;
+  border-bottom-color: #222;
+  color: #ddd;
+}
+.mock-site-header--library strong {
+  color: #fff;
+}
+.mock-site-header--library .mock-theme {
+  background: #333;
+  border-color: #555;
+}
+.mock-site-header--library .mock-theme span {
+  color: #ddd;
+}
+.mock-site-header--library .mock-theme input:checked + span {
+  background: #fff;
+  color: #222;
+}
+.mock-site-header--library .mock-theme input:focus-visible + span {
+  outline-color: #fff;
+}
+
+/* Gallery: "which template?" guide, per-template descriptions, and the separate reference-tool panel */
+.gallery .guide {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+.gallery .guide a {
+  display: inline;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+}
+.gallery .use {
+  margin: 0.1rem 0 0.75rem;
+  color: #333;
+}
+.gallery li a small {
+  margin-top: 0.15rem;
+  color: #666;
+}
+.gallery .tool {
+  margin-top: 3rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: #222;
+  color: #fff;
+}
+.gallery .tool h2 {
+  margin-top: 0;
+  color: #fff;
+}
+.gallery .tool .label {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid #ffd37a;
+  border-radius: 999px;
+  color: #ffd37a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.gallery .tool .d {
+  color: #ddd;
+}
+.gallery .tool li a {
+  background: #333;
+  border-color: #555;
+  color: #fff;
+}
+.gallery .tool li a:hover {
+  border-color: #ffd37a;
+}
+.gallery .tool li span {
+  color: #ccc;
+}
