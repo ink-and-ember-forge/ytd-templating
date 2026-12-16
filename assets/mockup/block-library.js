@@ -42,6 +42,9 @@
     });
   }
   drawPlaceholders();
+  if (window.matchMedia("(max-width: 1000px)").matches) {
+    document.querySelector(".lib-legend").open = false;
+  }
   document.addEventListener("mock-themechange", drawPlaceholders);
   var q = document.getElementById("lib-q"),
     tp = document.getElementById("lib-tpl"),
