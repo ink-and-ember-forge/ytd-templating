@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en-GB">
+<head>
+	<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" >
+<link rel="icon" href="../assets/mockup/favicon.svg" type="image/svg+xml" >
+<meta name="robots" content="noindex, nofollow" >
+<title data-site-name="HEIW">New Emerging leaders - HEIW</title>
+<style>
+:root {
+  --heading-1: 1.625rem;
+  --heading-2: 1.375rem;
+  --nav-items: 1.25rem;
+  --buttons: 1rem;
+  --primary-color: rgb(163, 25, 91); /*crimson */
+  --secondary-color: rgb(237, 137, 0); /*apricot*/
+  --darker-primary-color: color-mix(in srgb, var(--primary-color), #000 30%);
+  --dark-blue: #304e82;
+  --bg-color-transparent-crimson: rgba(163, 25, 91, 0.5);
+  --lightGrey: #f1f1f1;
+  --dark-grey: #545454;
+  --mid-grey: #d9d9d9;
+  --thinqi-navbar-height: 95px;
+  --anchor-section-offset: 145px;
+}
+
+/* RESET */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  line-height: 160%;
+  background-color: transparent !important;
+  scroll-behavior: smooth;
+}
+
+p {
+  margin-block: 1em;
+}
+
+ul {
+  list-style-type: disc;
+  padding-left: 40px;
+}
+
+li {
+  line-height: 1.5em;
+}
+
+strong {
+  font-weight: bold;
+}
+
+h1 {
+  font-size: var(--heading-1);
+  margin-block: 1.5rem;
+}
+
+h2 {
+  font-size: var(--heading-2);
+  margin-block: 1.5rem;
+}
+
+section {
+  padding-block: 1rem;
+  scroll-margin-top: var(--anchor-section-offset);
+}
+
+i,
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: bold;
+}
+
+/* Thinqi top navbar override */
+#accesskeys ul {
+  list-style-type: none;
+}
+
+/* UTILS */
+
+.standard-container {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.crimson-color {
+  color: var(--primary-color);
+}
+
+/* ===================== CONTENT ===================== */
+
+.page-container {
+  margin-top: var(--thinqi-navbar-height);
+}
+
+#breadcrumb-nav {
+  padding: 1rem;
+}
+
+#breacrumb-nav__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  color: var(--primary-color);
+  padding: 0;
+  margin: 0;
+  gap: 0.5rem;
+}
+
+/* Separator */
+#breacrumb-nav__list li:not(:last-child)::after {
+  content: "|";
+  margin-left: 0.5rem;
+  color: var(--dark-grey);
+}
+
+#breadcrumb-nav a {
+  color: var(--primary-color);
+}
+
+#breacrumb-nav__list li:last-child {
+  color: var(--dark-grey);
+}
+
+/* hero  */
+#hero-section {
+  max-width: 1140px;
+  margin-inline: auto;
+  position: relative;
+}
+
+.hero__innergrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  justify-items: center;
+}
+
+.hero__left {
+  padding-inline: 2rem;
+}
+
+#el-logo {
+  width: 60px;
+}
+
+.hero__main-image {
+  width: 100%;
+  height: 415px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* hide mobile view hero details by default */
+.mobile__hero__details {
+  display: none;
+}
+
+.desktop__hero__details {
+  display: flex;
+  position: absolute;
+  bottom: 35px;
+  width: 100%;
+}
+
+.desktop__hero__details__list {
+  display: flex;
+  margin-inline: auto;
+  justify-content: center;
+  list-style: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 0.8rem;
+  border-radius: 20px;
+}
+
+.desktop__hero__details__list li {
+  display: flex;
+  align-items: start;
+  padding-inline: 2.5rem;
+}
+
+/* all detail boxes except last one */
+.desktop__hero__details__list li:not(:last-child) {
+  border-right: 1px var(--mid-grey) solid;
+}
+
+.desktop__hero__details__list li > span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.desktop__hero__details__list img {
+  width: 20px;
+  margin-right: 0.4rem;
+  object-fit: contain;
+}
+
+/* Navbar  */
+
+#subnav {
+  width: 100%;
+  background-color: var(--primary-color);
+  position: sticky;
+  top: var(--thinqi-navbar-height);
+}
+
+#subnav__list {
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+  justify-content: space-between;
+  padding-left: 0;
+}
+
+#subnav__list li {
+  padding: 0.8rem;
+}
+
+#subnav__list li a {
+  font-weight: bold;
+  font-size: var(--nav-items);
+  text-decoration: none;
+  color: white;
+}
+
+#subnav li:hover {
+  background-color: var(--darker-primary-color);
+}
+
+#structure ol {
+  list-style: none;
+  counter-reset: num;
+}
+
+#structure ol li {
+  counter-increment: num;
+}
+
+#structure ol li::before {
+  content: counter(num) ". ";
+  font-weight: bold;
+  color: var(--primary-color);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.educators__card,
+.provider__innergrid {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 2rem;
+  place-items: center;
+}
+
+.educators__card > img {
+  width: 85%;
+  height: auto;
+}
+
+.educators__card__info {
+  padding-right: 2rem;
+}
+
+.provider__innergrid > img {
+  width: 100%;
+  object-fit: contain;
+}
+
+#stories figcaption {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-top: 0.5rem;
+}
+
+#stories figure,
+#stories blockquote {
+  margin-inline: 0;
+  margin-bottom: 2rem;
+}
+
+#apply-now__button {
+  display: block;
+  width: fit-content;
+  font-size: var(--buttons);
+  background-color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  color: white;
+  border-radius: 10px;
+  padding: 0.6rem 2rem;
+  text-decoration: none;
+  text-align: center;
+}
+
+#apply-now__button:hover {
+  background-color: var(--darker-primary-color);
+  border-color: var(--darker-primary-color);
+}
+
+.timestamp {
+  font-style: italic;
+  font-size: 13px;
+  color: #616060;
+}
+
+/* Back to top button */
+.back-to-top {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: none;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-color);
+  font-weight: bold;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+}
+
+.back-to-top > img {
+  width: 30px;
+}
+
+/* Framework-level info toggle */
+.pathway-info-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary-color);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+/* anchor the callout to the list item holding the toggle */
+.desktop__hero__details__list li {
+  position: relative;
+}
+
+/* callout centred above the toggle, and capped to the screen width */
+.pathway-info-callout {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 0.3rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(260px, 85vw);
+  background: #fff;
+  border: 1px solid var(--primary-color);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.pathway-info-callout strong {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.pathway-info-callout[hidden] {
+  display: none;
+}
+
+/* ===================== RESPONSIVE DESIGN ===================== */
+
+/* ── small desktop ≤ 1200px ──  */
+@media (max-width: 1200px) {
+  #hero-section {
+    max-width: 960px;
+  }
+
+  .hero__left {
+    padding-inline: 0;
+  }
+}
+
+/* ── Large tablet: ≤ 1024px ── */
+@media (max-width: 1024px) {
+  #subnav__list {
+    justify-content: center;
+    padding-block: 0.5rem;
+  }
+}
+
+/* ── Tablet: ≤ 992px ── */
+@media (max-width: 992px) {
+  .standard-container,
+  #hero-section {
+    max-width: 750px;
+  }
+
+  .desktop__hero__details {
+    position: relative;
+    bottom: 0;
+  }
+
+  .desktop__hero__details__list {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .desktop__hero__details__list li {
+    padding-inline: 1.5rem;
+    font-size: smaller;
+  }
+
+  #subnav__list li {
+    padding-block: 0.5rem;
+  }
+}
+
+/* ── Small tablet: ≤ 768px ── */
+@media (max-width: 768px) {
+  root {
+    --thinqi-navbar-height: 137px;
+    --anchor-section-offset: 193px;
+  }
+
+  .standard-container,
+  #hero-section {
+    max-width: 100%;
+    padding-inline: 1.2rem;
+  }
+
+  section {
+    padding-block: 0.8rem;
+  }
+
+  .educators__card {
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .educators__card > img {
+    width: 100%;
+  }
+}
+
+/* ── Mobile: ≤ 576px ── */
+@media (max-width: 576px) {
+  h2 {
+    margin-block: 1rem;
+  }
+
+  .standard-container,
+  #hero-section {
+    margin-bottom: 0;
+  }
+
+  .hero__innergrid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__main-image {
+    aspect-ratio: 3/2;
+    height: auto;
+    object-position: 0% 20%;
+  }
+
+  .desktop__hero__details {
+    display: none;
+  }
+
+  .mobile__hero__details {
+    padding-left: 0;
+    list-style-type: none;
+    display: block;
+    margin-top: 2rem;
+  }
+
+  .mobile__hero__details li {
+    display: flex;
+    line-height: 1.8rem;
+  }
+
+  .mobile__hero__details img {
+    width: 22px;
+    margin-right: 12px;
+    align-self: center;
+  }
+
+  #subnav {
+    position: relative;
+    top: 0;
+  }
+
+  #subnav__list li a {
+    font-size: 1rem;
+  }
+
+  .provider__innergrid {
+    grid-template-columns: 1fr;
+  }
+
+  .provider__innergrid > img {
+    display: none;
+  }
+
+  #apply-now__button {
+    margin-inline: auto;
+  }
+
+/* mobile: anchor the callout to the list item */
+.mobile__hero__details li {
+  position: relative;
+}
+
+/* mobile callout: full row width, opening below the item */
+.pathway-info-callout--mobile {
+  top: 100%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  margin-top: 0.3rem;
+  transform: none;
+}
+}
+
+body{font-family:"Noto Sans","Noto Sans Arabic",sans-serif}
+</style>
+	</head>
+<body>
+<div style="position:fixed;top:0;left:0;right:0;height:95px;background:#fff;border-bottom:1px solid #d3d3d3;z-index:50;display:flex;align-items:center;justify-content:center;font:13px sans-serif;color:#777">Platform header (not part of the template) &middot; mockup only</div>
+	<link      rel="stylesheet"      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="      crossorigin="anonymous"      referrerpolicy="no-referrer"    />    <div class="page-container">      <!-- breadcrumb  -->      <nav aria-label="breadcrumb" id="breadcrumb-nav">        <ol id="breacrumb-nav__list">          <li><a href="#placeholder">Home</a></li>          <li>Programmes</li>          <li>Emerging Leaders</li>        </ol>      </nav>      <!-- Hero banner -->      <section id="hero-section">        <div class="hero__innergrid">          <div class="hero__left">            <div>              <img                id="el-logo"                src="../assets/placeholders/logo-120x120.svg"                alt=""              />              <h1>Emerging Leaders</h1>              <p>                Take your first steps towards leadership and explore                foundational skills, and compassionate-leadership mindset needed                to support teams and deliver exemplary care.              </p>            </div>          </div>          <img            class="hero__main-image"            src="../assets/placeholders/hero-image-700x415.svg"            alt=""          />        </div>        <!-- info details banner desktop version  -->        <div class="desktop__hero__details">          <ul class="desktop__hero__details__list">            <li>              <img                src="../assets/placeholders/icon-48x48.svg"                alt=""              />              <span> Framework Level<strong>Foundation Stage</strong> </span>                 <button type="button" class="pathway-info-toggle" aria-label="More information about leadership level" aria-expanded="false" aria-controls="leadership-level-info"><i class="fa-solid fa-circle-info"></i></button><div class="pathway-info-callout" id="leadership-level-info" hidden="">                  <strong>Unsure what is your leadership level?</strong>                  Learn more about the <a href="#placeholder">Leadership and Management Framework</a>.                </div>            </li>            <li>              <img                src="../assets/placeholders/icon-48x48.svg"                alt=""              />              <span> Eligibility <strong>Open to all</strong></span>            </li>            <li>              <img                src="../assets/placeholders/icon-48x48.svg"                alt=""              />              <span>Applications<strong>Open</strong></span>            </li>          </ul>        </div>        <!-- info details banner MOBILE version - hidden by default  -->        <ul class="mobile__hero__details">            <li>  <img src="../assets/placeholders/icon-48x48.svg" alt="">  <span>    Framework Level: <strong>Foundation Stage</strong>    <button type="button" class="pathway-info-toggle" aria-label="More information about leadership level" aria-expanded="false" aria-controls="leadership-level-info-mobile">      <i class="fa-solid fa-circle-info"></i>     </button>  </span>  <div class="pathway-info-callout pathway-info-callout--mobile" id="leadership-level-info-mobile" hidden>    <strong>Unsure what is your leadership level?</strong>    Learn more about the <a href="#placeholder">Leadership and Management Framework</a>.  </div></li>          <li>            <img              src="../assets/placeholders/icon-48x48.svg"              alt=""            />            <span> Eligibility: <strong>Open to all</strong></span>          </li>          <li>            <img              src="../assets/placeholders/icon-48x48.svg"              alt=""            />            <span>Applications: <strong>Open</strong></span>          </li>        </ul>      </section>      <!-- SUB NAVBAR  -->      <nav id="subnav" aria-label="sub navigation">        <ul id="subnav__list" class="standard-container">          <li><a href="#overview">Overview</a></li>          <li><a href="#structure">Structure </a></li>          <li><a href="#eligibility">Eligibility</a></li>          <li><a href="#outcomes">Outcomes</a></li>          <li><a href="#educators">Educators</a></li>          <li><a href="#stories">Stories</a></li>          <li><a href="#apply">Apply</a></li>        </ul>      </nav>      <!-- MAIN CONTENT -->      <div class="standard-container">        <section id="overview">          <h2>Learn. Empower. Aspire. Deliver.</h2>          <p>            Leadership happens at all levels of our organisations and shapes the            cultures we work in.          </p>          <p>            This programme will equip the next generation of leaders with the            skills and experience to support their colleagues and teams, to            provide exemplary services to communities across Wales.          </p>          <p>            The Emerging Leaders Programme places            <a href="#placeholder" class="crimson-color"              >Compassionate Leadership              <i class="fa-solid fa-up-right-from-square"></i            ></a>            at the heart of leadership development.          </p>          <p>            The programme provides a supportive, inclusive environment to            explore your development, delivered virtually to work around you.          </p>        </section>        <section id="structure">          <h2>What is the programme format?</h2>          <p>            The programme is organised into a number of self-contained modules.            While there is a recommended order of completion, the modules have            been designed to allow for completion in any order.          </p>          <p>Each module includes three constituent parts:</p>          <ol>            <li>Self-directed learning materials</li>            <li>Tutor-led discussion session</li>            <li>Reflective practice and action planning</li>          </ol>          <p>            The tutor-led discussion sessions are organised on a rolling            calendar across a 3-month period. Each session is run twice during            that period to account for both morning and afternoon sessions so            you can find a session that meets your schedule and needs.          </p>          <p>            Your attendance of the tutor-led sessions is flexible and if you            can’t attend the sessions offered, you can wait to join a session            when the next set of dates are added to the course.          </p>        </section>        <section>          <h2>What are the programme topics?</h2>          <p>The topics covered in these modules are:</p>          <ul>            <li>Managing self</li>            <li>Managing teams</li>            <li>Psychological safety</li>            <li>Difficult conversations</li>            <li>Culture, inclusion, and diversity</li>            <li>Coaching style conversations</li>            <li>Managing change</li>            <li>              Learning from others – case studies and lived experience round              table discussions            </li>            <li>Self-compassion and resilience</li>          </ul>        </section>        <section id="eligibility">          <h2>Who is the programme for?</h2>          <p>            The programme is running a pilot cohort which is open to anyone            working in NHS Wales.          </p>          <p>            The programme is aimed at staff who are new or aspiring leaders and            are looking to improve their skills and gain a foundation on which            to build their career.          </p>          <p>            Following the pilot, the programme suitability may be updated to            provide increased access.          </p>        </section>        <section>          <h2>What is the time requirement?</h2>          <p>            The total expected time commitment for this course is:            <strong>67.5 hours</strong>.          </p>          <p>            It is expected for the average participant to complete the course            over a 12-month period.          </p>          <p>Each module requires the following commitment for completion:</p>          <ul>            <li>Self-directed content – 4 hours</li>            <li>Tutor-led discussions – 1.5 hours</li>            <li>Reflection and action planning – 2 hours</li>          </ul>          <p>            All steps for each module must be completed in order for that module            to be considered complete.          </p>          <p>            All modules must be completed for course completion and to receive            the subsequent certificate of completion.          </p>          <p>            Due to differences between learners, times provided above are            guideline estimates.          </p>        </section>        <section id="outcomes">          <h2>What will I achieve?</h2>          <p>At the end of this programme, learners will be able to:</p>          <ul>            <li>Explain the concept of compassionate leadership</li>            <li>              Discuss the importance and impacts of leadership and management              style            </li>            <li>Demonstrate collective and compassionate leadership</li>            <li>              Utilise techniques to manage courageous conversations in              supportive ways            </li>            <li>              Practice a coaching style of supporting team members and              colleagues            </li>            <li>Develop a self-compassion practice</li>            <li>              Support colleagues and team members through change processes            </li>          </ul>        </section>        <section>          <h2>What certification will I receive?</h2>          <p>            Upon completion of the programme, learners will receive a            <strong>completion certificate</strong>.          </p>        </section>        <section id="educators">          <h2>Who is part of the team?</h2>          <div class="educators__card">            <img              src="../assets/placeholders/person-photo-300x300.svg"              alt=""            />            <div class="educators__card__info">              <h3>Person name</h3>              <p>
+              Short bio text goes here, one or two sentences about the person and their role on the programme. Short bio text goes here, one or two sentences about the person and their role on the programme. Short bio text.
+            </p>            </div>          </div>        </section>        <section>          <h2>Who provides the course?</h2>          <div class="provider__innergrid">            <img              src="../assets/placeholders/provider-logo-300x150.svg"              alt=""            />            <div class="provider__info">              <p><strong>Provider name</strong></p>              <p>                <a                  class="crimson-color"                  href="#placeholder"                  target="_blank"                  rel="noopener noreferrer"                >                  Provider name                  <i class="fa-solid fa-up-right-from-square"></i                ></a>                short description of the provider and what it does goes here short description of the provider and what it does goes here short description of the provider and.
+            </p>            </div>          </div>        </section>        <section id="stories">          <h2>What participants are saying?</h2>          <figure>            <figcaption>Role title</figcaption>            <blockquote>              <p>                "Short participant quote placeholder text goes here to show the layout Short participant quote placeholder text goes here to show the layout Short participant quote placeholder text goes here to show the layout Short participant quote placeholder text goes here to."              </p>            </blockquote>          </figure>          <figure>            <figcaption>Role title</figcaption>            <blockquote>              <p>                "Short participant quote placeholder text goes here to show the layout Short participant quote placeholder text goes here to show the layout Short participant quote placeholder text goes here to show the layout Short participant quote placeholder text goes."              </p>            </blockquote>          </figure>          <figure>            <figcaption>Role title</figcaption>            <blockquote>              <p>                "Short participant quote placeholder text goes here to show the layout Short participant quote placeholder text goes here to show the layout Short participant quote placeholder text goes here to show the layout Short participant quote placeholder text goes here to show the layout Short participant quote."              </p>            </blockquote>          </figure>        </section>        <section id="apply">          <h2>How do I apply?</h2>          <p>This programme does not require you to secure funding.</p>          <p>            Complete the submission form to apply to this programme.            <strong              >Applications close on the 30<sup>th</sup> March 2027.</strong            >          </p>          <a            href="#placeholder"            id="apply-now__button"            target="_blank"            rel="noopener noreferrer"          >            Apply now            <i class="fa-solid fa-up-right-from-square"></i>          </a>        </section>        <section>          <h2>What happens after I enrol?</h2>          <p>            <strong>Programme dates be will confirmed</strong> once you are            enrolled onto the course.          </p>          <p>            Should you require any further information, please            <a href="#placeholder" class="crimson-color"              >contact the programme team</a            >.          </p>        </section>        <p class="timestamp">Webpage last updated on 27th November 2025.</p>      </div>      <button class="back-to-top" aria-label="Back to top">        <img          src="../assets/placeholders/icon-48x48.svg"          alt=""        />        <span>Back to Top</span>      </button>    </div>
+	    <script>
+// Dynamically calculate top margin for the page container ____________
+function updateScrollOffset() {
+  try {
+    const thinqiNavbar =
+      document.querySelector("div.app-chrome") ||
+      document.querySelector(".public-site-header");
+    const customSubnav = document.querySelector("#subnav");
+
+    const isMobile = window.innerWidth < 566;
+
+    const thinqiNav_height = thinqiNavbar ? thinqiNavbar.offsetHeight : null;
+    const customSubnav_height = customSubnav ? customSubnav.offsetHeight : null;
+    let totalOffset = isMobile
+      ? thinqiNav_height
+      : thinqiNav_height + customSubnav_height;
+
+    // Set scroll margin for anchor link sections
+    // Fallback if elements not found or height = 0
+    if (!thinqiNav_height && !customSubnav_height) {
+      totalOffset = isMobile ? 137 : 145;
+    }
+
+    document.documentElement.style.setProperty(
+      "--anchor-section-offset",
+      totalOffset + "px",
+    );
+
+    // Set top margin for page container - to sit underneath Thinqi top navbar
+    const fallbackHeight = isMobile ? 137 : 95;
+
+    if (thinqiNav_height > 0) {
+      document.documentElement.style.setProperty(
+        "--thinqi-navbar-height",
+        thinqiNav_height + "px",
+      );
+    } else {
+      document.documentElement.style.setProperty(
+        "--thinqi-navbar-height",
+        fallbackHeight + "px",
+      );
+    }
+  } catch (error) {
+    console.log("updateScrollOffset failed", error);
+  }
+}
+
+// Run on load
+window.addEventListener("DOMContentLoaded", updateScrollOffset);
+
+// Run on resize (important for mobile)
+window.addEventListener("resize", updateScrollOffset);
+
+// Back to top button ____________
+const backToTopBtn = document.querySelector(".back-to-top");
+
+if (backToTopBtn) {
+  window.addEventListener("scroll", () => {
+    const isTabletOrMobileView = window.innerWidth <= 768;
+
+    const threshold = isTabletOrMobileView
+      ? window.innerHeight
+      : window.innerHeight / 2;
+
+    backToTopBtn.style.display = window.scrollY < threshold ? "none" : "flex";
+  });
+
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+// Leadership Level info callout — opens on click, closes on outside
+// click, Escape, or clicking the toggle again.
+(function () {
+  document.querySelectorAll(".pathway-info-toggle").forEach((btn) => {
+    const callout = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!callout) return;
+
+    function closeCallout() {
+      callout.setAttribute("hidden", "");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    function openCallout() {
+      callout.removeAttribute("hidden");
+      btn.setAttribute("aria-expanded", "true");
+    }
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isHidden = callout.hasAttribute("hidden");
+      if (isHidden) openCallout();
+      else closeCallout();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!callout.contains(e.target) && e.target !== btn) closeCallout();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeCallout();
+    });
+  });
+})();
+
+</script>
+<a href="../index.html" style="position:fixed;bottom:12px;left:12px;z-index:99999;background:#222;color:#ffd37a;padding:6px 10px;border-radius:6px;font:12px sans-serif">All mockups</a></body>
+</html>

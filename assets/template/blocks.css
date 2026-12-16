@@ -1,0 +1,264 @@
+/* Blocks and template layouts prototyped in these mockups. Loaded after template.css; not part of the ytd-tooling base. */
+#page-container .main-grid.no-toc {
+  grid-template-columns: 1fr;
+}
+#page-container .key-facts {
+  background: var(--secondary-colour);
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  margin-block: 1rem;
+}
+#page-container .key-facts h2 {
+  margin-top: 0.25rem;
+}
+#page-container .key-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+}
+#page-container .key-facts dt {
+  font-weight: 600;
+  color: var(--primary-colour);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+#page-container .key-facts dd {
+  margin: 0;
+}
+#page-container .key-facts__note {
+  text-align: center;
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
+#page-container .cohorts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+#page-container .cohorts li {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--tile-border-colour);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+#page-container .pill {
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+#page-container .pill--open {
+  background: #dff3e3;
+  color: #14602a;
+}
+.pill--soon {
+  background: #fff0cf;
+  color: #7a5200;
+}
+.pill--closed {
+  background: #eee;
+  color: #555;
+}
+#page-container .contact-card {
+  border: 1px solid var(--tile-border-colour);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  max-width: 520px;
+}
+#page-container .contact-card ul {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+#page-container .contact-card__role {
+  color: var(--secondary-text-colour);
+  margin-top: 0;
+}
+#page-container .event-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+#page-container .event-list li {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid var(--tile-border-colour);
+  padding: 0.5rem 0;
+}
+#page-container .event__date {
+  display: grid;
+  text-align: center;
+  background: var(--primary-colour);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0.25rem;
+}
+#page-container .event__body {
+  display: grid;
+}
+#page-container .filter-bar {
+  display: grid;
+  gap: 0.75rem;
+}
+#page-container .filter-bar input {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--tile-border-colour);
+  border-radius: 10px;
+  font-size: 1rem;
+}
+#page-container .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+#page-container .chip {
+  border: 1px solid var(--primary-colour);
+  background: #fff;
+  color: var(--primary-colour);
+  border-radius: 999px;
+  padding: 0.25rem 1rem;
+  cursor: pointer;
+}
+#page-container .chip.is-on {
+  background: var(--primary-colour);
+  color: #fff;
+}
+#page-container .clauses {
+  counter-reset: c;
+  list-style: none;
+  padding: 0;
+}
+#page-container .clauses li {
+  counter-increment: c;
+  padding-left: 2.5rem;
+  position: relative;
+  margin-block: 1rem;
+}
+#page-container .clauses li::before {
+  content: counter(c) ".";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--primary-colour);
+}
+#page-container .clauses p {
+  margin: 0.25rem 0 0;
+}
+
+/* Layout: the content column is always the same width and centred.
+   A contents nav sits in the left margin when the screen is wide enough, otherwise it stacks above the content. */
+#page-container .main-grid {
+  display: block;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+#page-container .main-grid.no-toc {
+  display: block;
+}
+#page-container .main-grid #table-of-contents {
+  margin-bottom: 1rem;
+  position: relative;
+  top: auto;
+}
+@media (min-width: 1380px) {
+  #page-container .main-grid #table-of-contents {
+    float: left;
+    width: 230px;
+    margin: 0 0 0 -262px;
+    position: sticky;
+    top: 110px;
+  }
+}
+
+/* Banner cap: header banner images are never taller than 250px; width stays responsive */
+#page-container header.header #header-img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+}
+@media (min-width: 577px) {
+  #page-container header.header #header-img {
+    height: 250px;
+  }
+}
+
+/* Cards: course and resource cards are 3 across in the accordion template. Cards shrink with the row (text, padding and height scale with the row width), so the proportions stay the same. 2 across on tablets, 1 across on phones. */
+#page-container .accordion-body .cards-grid,
+#page-container #related .cards-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  justify-content: stretch;
+  container-type: inline-size;
+}
+#page-container .accordion-body .cards-grid .card,
+#page-container #related .cards-grid .card {
+  font-size: clamp(0.68rem, 2.7cqw, 1rem);
+  max-width: none;
+}
+#page-container .accordion-body .cards-grid .card div,
+#page-container #related .cards-grid .card div {
+  min-height: 11em;
+  padding: 0.75em 0.75em 0;
+}
+#page-container .accordion-body .cards-grid .card div a,
+#page-container #related .cards-grid .card div a {
+  margin-bottom: 1.25em;
+}
+#page-container .accordion-body .cards-grid .card p,
+#page-container #related .cards-grid .card p {
+  flex-wrap: wrap;
+  gap: 0.25em 0.75em;
+}
+@media (max-width: 768px) {
+  #page-container .accordion-body .cards-grid,
+  #page-container #related .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  #page-container .accordion-body .cards-grid,
+  #page-container #related .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  #page-container .accordion-body .cards-grid .card,
+  #page-container #related .cards-grid .card {
+    font-size: 1rem;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+}
+
+/* Slim resource cards: the image is a full-height thumbnail on the left, so there is no empty space above or below it, and cards in a row are the same height whether or not they have a file line. */
+#page-container .slim-cards .slim-card {
+  padding: 0;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 5rem;
+}
+#page-container .slim-cards .slim-card img {
+  width: 72px;
+  height: auto;
+  align-self: stretch;
+  object-fit: cover;
+  border-radius: 0;
+}
+#page-container .slim-cards .slim-card img + span {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  justify-content: center;
+}
+@media (max-width: 576px) {
+  #page-container .slim-cards .slim-card img {
+    width: 64px;
+  }
+}
+#page-container .slim-cards {
+  grid-auto-rows: 1fr;
+}

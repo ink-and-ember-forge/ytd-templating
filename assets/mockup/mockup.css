@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+}
+.mock-site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 95px;
+  background: #fff;
+  border-bottom: 1px solid #d3d3d3;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 13px sans-serif;
+  color: #777;
+}
+.mock-tag {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  max-width: 340px;
+  background: #222;
+  color: #fff;
+  font: 12px/1.4 sans-serif;
+  padding: 10px 12px;
+  border-radius: 8px;
+  z-index: 200;
+  opacity: 0.92;
+  display: grid;
+  gap: 4px;
+}
+.mock-tag strong {
+  font-size: 13px;
+}
+.mock-tag a {
+  color: #ffd37a;
+}
+.mock-new {
+  position: relative;
+  margin-top: 1rem;
+}
+/* Gallery page (index.html) */
+body.gallery {
+  font-family: "Noto Sans", system-ui, sans-serif;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #222;
+}
+.gallery h1 {
+  margin-bottom: 0.25rem;
+}
+.gallery .lead {
+  color: #555;
+}
+.gallery section {
+  margin-block: 2rem;
+}
+.gallery h2 {
+  margin-bottom: 0.1rem;
+}
+.gallery .d {
+  margin-top: 0;
+  color: #555;
+}
+.gallery ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.gallery li a {
+  display: grid;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+.gallery li a:hover {
+  border-color: #a3195b;
+}
+.gallery li span {
+  color: #666;
+  font-size: 0.9rem;
+}
+.gallery .key {
+  background: #f3f5fa;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
