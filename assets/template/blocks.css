@@ -310,3 +310,27 @@
   outline: 3px solid var(--focus-ring-colour);
   outline-offset: 3px;
 }
+
+/* Icons are Font Awesome. The base template sizes icon images only, so size and colour the icon glyphs the same way. */
+#page-container .nav-card__icon i {
+  font-size: 2rem;
+  color: var(--text-on-primary);
+}
+#page-container .nav-card__icon-plain i {
+  font-size: 4.5rem;
+  color: var(--primary-colour);
+}
+#page-container .data-icon-card i {
+  font-size: 2.5rem;
+  color: var(--primary-colour);
+}
+#page-container .content-display-inner-grid i {
+  justify-self: center;
+  font-size: 6rem;
+  color: var(--primary-colour);
+}
+@media (max-width: 768px) {
+  #page-container .content-display-inner-grid i {
+    order: -1;
+  }
+}
