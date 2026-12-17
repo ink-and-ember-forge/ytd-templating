@@ -411,7 +411,7 @@
   justify-content: center;
   list-style: none;
   margin-block: 0;
-  padding-block: 0.5rem;
+  padding-block: 0; /* the links fill the band, so the current page's highlight reaches its full height */
 }
 #page-container .page-subnav__list li {
   padding: 0;
@@ -419,7 +419,7 @@
 }
 #page-container .page-subnav a {
   display: block;
-  padding: 0.8rem 1rem;
+  padding: 1.3rem 1rem;
   color: var(--text-on-primary);
   font-weight: 700;
   text-decoration: none;
@@ -429,9 +429,13 @@
 }
 #page-container .page-subnav a[aria-current="page"] {
   background: color-mix(in srgb, var(--primary-colour), black 25%);
-  box-shadow: inset 0 -4px 0 currentColor;
 }
 #page-container .page-subnav a:focus-visible {
   outline: 3px solid var(--text-on-primary);
   outline-offset: -3px;
+}
+
+/* "Webpage last updated": align with the left edge of the content, not indented 1rem as in the base template. */
+#page-container .timestamp {
+  padding-inline: 0;
 }
