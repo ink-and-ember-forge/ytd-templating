@@ -54,5 +54,8 @@
 #page-container .slim-card .slim-meta{font-weight:600;color:color-mix(in srgb, var(--primary-colour) 70%, #000);margin-top:.15rem}
 @media (max-width:576px){#page-container .slim-cards{grid-template-columns:1fr}}
 @media (max-width:576px){#page-container .slim-rows li{grid-template-columns:1fr;gap:.1rem}}
+/* Width explorer: cards are 260px to 300px wide. Rows wrap as soon as another 260px card won't fit, then the cards in the row grow up to 300px. */
+#page-container .content-body .cards-grid{display:flex;flex-wrap:wrap;justify-content:flex-start}
+#page-container .content-body .cards-grid .card{flex:1 1 260px;min-width:min(260px,100%);max-width:300px;font-size:1rem;margin-inline:0}
 </style>
 </body></html>
