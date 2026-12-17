@@ -82,6 +82,17 @@ function initShowResults() {
   });
 }
 
+// The "what is this template" box can be collapsed. The choice is remembered for the browser session;
+// until a choice is made it starts open on desktop and closed on phones, where it would cover content.
+function initMockTag() {
+  const tag = document.querySelector("details.mock-tag");
+  if (!tag) return;
+  const saved = sessionStorage.getItem("mock-tag-open");
+  tag.open = saved === null ? window.innerWidth > 768 : saved === "true";
+  tag.addEventListener("toggle", () => sessionStorage.setItem("mock-tag-open", String(tag.open)));
+}
+
 initThemeSwitcher();
+initMockTag();
 initFilter();
 initShowResults();

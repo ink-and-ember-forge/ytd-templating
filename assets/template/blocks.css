@@ -47,6 +47,8 @@
   padding: 0.75rem 1rem;
 }
 #page-container .pill {
+  display: inline-block; /* not inline, so an underlined parent (an accordion title) does not underline the pill */
+  text-decoration: none;
   border-radius: 999px;
   padding: 2px 12px;
   font-size: 0.85rem;
@@ -341,4 +343,95 @@
   box-shadow: 8px 14px 28px -4px
     color-mix(in srgb, var(--shadow-colour) 35%, transparent);
   background-color: var(--secondary-colour);
+}
+
+/* Buttons: no underline anywhere, and one corner radius (10px). The base template has 15px on the navigation card button. */
+#page-container .nav-card__button,
+#page-container .buttons a {
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+/* Phones: leave room under the last line so the floating back to top button never covers text. */
+@media (max-width: 768px) {
+  #page-container {
+    padding-bottom: 6rem;
+  }
+}
+
+/* Featured publication: media beside text, used to signpost one important document or publication.
+   Rounded image, a heading, a short description, an optional list and one full-width button. */
+#page-container .featured-publication {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 1.5rem 2rem;
+  align-items: start;
+  margin-block: 1.5rem;
+}
+#page-container .featured-publication__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: 20px;
+}
+#page-container .featured-publication__content h3 {
+  margin-top: 0;
+  font-size: var(--heading-2);
+  color: inherit;
+}
+#page-container .featured-publication__content .buttons {
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 1.5rem;
+}
+#page-container .featured-publication__content .buttons a {
+  width: 100%;
+  max-width: none;
+}
+@media (max-width: 768px) {
+  #page-container .featured-publication {
+    grid-template-columns: 1fr;
+  }
+  #page-container .featured-publication__media img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Page subnav: a coloured band under the banner whose links go to other pages in the same section
+   (the programme page's subnav does the same for sections of one page). The current page is marked
+   with aria-current="page". It has no id of its own, so template.js does not treat it as the #subnav it measures. */
+#page-container .page-subnav {
+  width: 100%;
+  background: var(--primary-colour);
+}
+#page-container .page-subnav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin-block: 0;
+  padding-block: 0.5rem;
+}
+#page-container .page-subnav__list li {
+  padding: 0;
+  margin: 0;
+}
+#page-container .page-subnav a {
+  display: block;
+  padding: 0.8rem 1rem;
+  color: var(--text-on-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+#page-container .page-subnav a:hover {
+  background: color-mix(in srgb, var(--primary-colour), black 15%);
+}
+#page-container .page-subnav a[aria-current="page"] {
+  background: color-mix(in srgb, var(--primary-colour), black 25%);
+  box-shadow: inset 0 -4px 0 currentColor;
+}
+#page-container .page-subnav a:focus-visible {
+  outline: 3px solid var(--text-on-primary);
+  outline-offset: -3px;
 }
