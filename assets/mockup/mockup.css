@@ -218,3 +218,80 @@ body.gallery {
 .gallery .tool li span {
   color: #ccc;
 }
+
+/* Content width explorer (pages/resources-width.html): the floating control and the contents nav positions it drives. */
+#page-container .main-grid[data-toc="margin"] #table-of-contents,
+#page-container .main-grid[data-toc="nudged"] #table-of-contents {
+  float: left;
+  width: 230px;
+  margin: 0 0 0 -262px;
+  position: sticky;
+  top: 110px;
+}
+#page-container .main-grid[data-toc="above"] #table-of-contents {
+  float: none;
+  width: auto;
+  margin: 0 0 1rem;
+  position: relative;
+  top: auto;
+}
+.mock-width {
+  position: fixed;
+  top: 107px;
+  right: 12px;
+  width: min(320px, calc(100vw - 24px));
+  background: #222;
+  color: #fff;
+  font: 12px/1.4 sans-serif;
+  border-radius: 8px;
+  z-index: 200;
+  opacity: 0.95;
+}
+.mock-width summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+}
+.mock-width__body {
+  display: grid;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+.mock-width__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.mock-width__presets button {
+  flex: 1 1 auto;
+  background: #3a3a3a;
+  color: #fff;
+  border: 1px solid #666;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.mock-width__presets button[aria-pressed="true"] {
+  background: #ffd37a;
+  border-color: #ffd37a;
+  color: #222;
+  font-weight: 700;
+}
+.mock-width button:focus-visible,
+.mock-width summary:focus-visible,
+.mock-width input:focus-visible {
+  outline: 3px solid #ffd37a;
+  outline-offset: 2px;
+}
+.mock-width input[type="range"] {
+  width: 100%;
+  accent-color: #ffd37a;
+}
+.mock-width__readout {
+  margin: 0;
+  color: #ddd;
+}
