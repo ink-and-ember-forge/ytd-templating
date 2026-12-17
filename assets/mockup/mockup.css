@@ -295,3 +295,59 @@ body.gallery {
   margin: 0;
   color: #ddd;
 }
+
+/* "All mockups" link in the fake platform header, beside the theme switcher. */
+.mock-home {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #222;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #d3d3d3;
+  border-radius: 10px;
+  background: #f6f6f6;
+  padding: 0.3rem 0.8rem;
+}
+.mock-home:hover {
+  background: #eee;
+}
+.mock-home:focus-visible {
+  outline: 3px solid #222;
+  outline-offset: 2px;
+}
+@media (max-width: 1000px) {
+  .mock-home {
+    position: static;
+    transform: none;
+  }
+}
+
+/* The "what is this template" box is a <details>, so it can be collapsed. */
+details.mock-tag {
+  display: block;
+}
+details.mock-tag summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+}
+details.mock-tag summary::-webkit-details-marker {
+  display: none;
+}
+details.mock-tag summary::before {
+  content: "\25BE\00a0";
+}
+details.mock-tag:not([open]) summary::before {
+  content: "\25B8\00a0";
+}
+details.mock-tag summary:focus-visible {
+  outline: 3px solid #ffd37a;
+  outline-offset: 2px;
+}
+details.mock-tag > span {
+  display: block;
+  margin-top: 4px;
+}
