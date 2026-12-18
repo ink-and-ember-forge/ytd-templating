@@ -13,7 +13,7 @@ The version in the URL is the page's own `data-base-version` (on `#page-containe
 
 | Path | What it is |
 |---|---|
-| `src/css/*.css` | Joined in file-name order into `dist/ytd-template.css`. `00-base.css` is the old base template; the rest are blocks and templates. |
+| `src/css/*.css` | Joined in file-name order into `dist/ytd-template.css`. `00-base.css` is the base template; the rest are the families (buttons, cards, media-text, subnav) and blocks. See [central-reference.md](central-reference.md). |
 | `src/js/*.js` | Joined in file-name order into `dist/ytd-template.js`, inside one wrapper, so nothing leaks into the page except `openAccordion` and `openAccordionKey`. |
 | `VERSION` | The version being built. |
 | `releases.json` | Every released version and the SRI hash of its CSS and JS. `build.mjs` reads it to write the `integrity` attributes. |

@@ -1,9 +1,9 @@
 
-// Info callout: a .pathway-info-toggle button opens the callout named by its aria-controls.
+// Info callout: a .info-toggle button opens the callout named by its aria-controls.
 // It closes on a second click on the toggle, a click anywhere else, or Escape.
 // One set of listeners serves every toggle on the page.
 ready(() => {
-  const toggles = document.querySelectorAll(".pathway-info-toggle");
+  const toggles = document.querySelectorAll(".info-toggle");
   if (!toggles.length) return;
 
   const setOpen = (toggle, callout, open) => {
@@ -14,7 +14,7 @@ ready(() => {
     document.getElementById(toggle.getAttribute("aria-controls"));
 
   document.addEventListener("click", (e) => {
-    const clicked = e.target.closest(".pathway-info-toggle");
+    const clicked = e.target.closest(".info-toggle");
     toggles.forEach((toggle) => {
       const callout = calloutFor(toggle);
       if (!callout) return;

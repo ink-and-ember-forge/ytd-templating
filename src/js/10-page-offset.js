@@ -1,12 +1,12 @@
 
-// Publish the heights of the platform navbar and the optional #subnav as CSS
+// Publish the heights of the platform navbar and the optional sticky subnav as CSS
 // variables, so the page container and anchored sections clear them.
 function updateScrollOffset() {
   const mobile = isMobile();
   const navbar =
     document.querySelector("div.app-chrome") ||
     document.querySelector(".public-site-header");
-  const subnav = document.querySelector("#subnav");
+  const subnav = document.querySelector(".subnav--sticky");
 
   const navbarHeight = navbar ? navbar.offsetHeight : 0;
   // The subnav only takes up space beside the navbar on wider screens.

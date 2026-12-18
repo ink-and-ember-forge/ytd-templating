@@ -20,14 +20,14 @@ function ready(fn) {
     fn();
   }
 }
-// Publish the heights of the platform navbar and the optional #subnav as CSS
+// Publish the heights of the platform navbar and the optional sticky subnav as CSS
 // variables, so the page container and anchored sections clear them.
 function updateScrollOffset() {
   const mobile = isMobile();
   const navbar =
     document.querySelector("div.app-chrome") ||
     document.querySelector(".public-site-header");
-  const subnav = document.querySelector("#subnav");
+  const subnav = document.querySelector(".subnav--sticky");
 
   const navbarHeight = navbar ? navbar.offsetHeight : 0;
   // The subnav only takes up space beside the navbar on wider screens.
@@ -106,11 +106,11 @@ function openAccordionKey(event, tileColumn, contentId) {
 
 window.openAccordion = openAccordion;
 window.openAccordionKey = openAccordionKey;
-// Info callout: a .pathway-info-toggle button opens the callout named by its aria-controls.
+// Info callout: a .info-toggle button opens the callout named by its aria-controls.
 // It closes on a second click on the toggle, a click anywhere else, or Escape.
 // One set of listeners serves every toggle on the page.
 ready(() => {
-  const toggles = document.querySelectorAll(".pathway-info-toggle");
+  const toggles = document.querySelectorAll(".info-toggle");
   if (!toggles.length) return;
 
   const setOpen = (toggle, callout, open) => {
@@ -121,7 +121,7 @@ ready(() => {
     document.getElementById(toggle.getAttribute("aria-controls"));
 
   document.addEventListener("click", (e) => {
-    const clicked = e.target.closest(".pathway-info-toggle");
+    const clicked = e.target.closest(".info-toggle");
     toggles.forEach((toggle) => {
       const callout = calloutFor(toggle);
       if (!callout) return;
@@ -160,14 +160,14 @@ ready(() => {
 });
 // Resource filter: a search box and a row of chips narrow a list of cards.
 //   <input data-filter-search>               free text, matched against each card's data-filter words
-//   <button class="chip" data-chip="pdf">    one kind at a time; data-chip="" means all
+//   <button class="pill pill--chip" data-chip="pdf">    one kind at a time; data-chip="" means all
 //   <li data-filter="welcome pack pdf">      the words a card can be found by
 //   <p class="filter-bar__count">            "3 resources shown"
 ready(() => {
   const search = document.querySelector("[data-filter-search]");
   if (!search) return;
 
-  const chips = document.querySelectorAll(".chip[data-chip]");
+  const chips = document.querySelectorAll(".pill--chip[data-chip]");
   const cards = document.querySelectorAll("[data-filter]");
   const count = document.querySelector(".filter-bar__count");
   let kind = "";

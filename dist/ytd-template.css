@@ -395,161 +395,6 @@ body > main > article.plain-text {
     }
   }
 
-  .nav-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Auto-fits 185–210px cards, wrapping as needed. */
-  .nav-cards-grid.nav-cards-grid--numbered {
-    grid-template-columns: repeat(auto-fit, minmax(185px, 210px));
-    justify-content: center;
-
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .nav-card {
-    background-color: var(--secondary-colour);
-    border-top: 6px solid var(--primary-colour);
-    border-radius: 0 0 10px 10px;
-    padding: 1.75rem 1.5rem;
-    text-align: left;
-    /* A column, so the button sits at the bottom of every card in a row (the grid makes them equal height)
-       however many lines the description takes. Where subgrid is supported, the icon, description and button
-       rows are shared by the cards in a row, so the buttons also start at the same height and are equally tall
-       when a label wraps. */
-    display: flex;
-    flex-direction: column;
-
-    @supports (grid-template-rows: subgrid) {
-      &:not(.nav-card--numbered) {
-        display: grid;
-        grid-template-rows: subgrid;
-        grid-row: span 3;
-        row-gap: 0;
-
-        /* The button fills its (shared) row, so every button in a row is as tall as the tallest label. */
-        .nav-card__button {
-          margin-top: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-      }
-    }
-
-    .nav-card__icon {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background-color: var(--primary-colour);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.25rem;
-
-      img {
-        width: 40px;
-        height: 40px;
-        display: block;
-      }
-    }
-
-    p {
-      margin: 0 0 1.25rem;
-      color: var(--card-text-colour);
-      font-weight: 500;
-    }
-
-    .nav-card__button {
-      display: block;
-      margin-top: auto;
-      width: 100%;
-      text-align: center;
-      background: var(--primary-colour);
-      color: var(--text-on-primary) !important;
-      font-weight: 700;
-      text-decoration: none !important;
-      padding: 0.6rem 2rem;
-      border-radius: 15px;
-
-      &:hover {
-        background: color-mix(in srgb, var(--primary-colour), black 15%);
-        text-decoration: none;
-      }
-    }
-
-    /* The whole numbered card is the link (a stretched link), so ring the card, not the empty link. */
-    &:has(> .stretched-link:focus-visible) {
-      outline: 3px solid var(--focus-ring-colour);
-      outline-offset: 3px;
-    }
-
-    &.nav-card--numbered {
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      max-width: 210px;
-      min-width: 185px;
-      padding: 16px;
-
-      &:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 16px color-mix(in srgb, var(--shadow-colour) 15%, transparent);
-      }
-
-      h3 {
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--card-text-colour);
-        margin: 0;
-      }
-
-      .nav-card__number {
-        color: var(--primary-colour);
-      }
-
-      .nav-card__icon-plain {
-        margin-top: auto;
-        padding-top: 1.5rem;
-
-        img {
-          width: 78px;
-          height: 78px;
-          object-fit: contain;
-          display: block;
-        }
-      }
-
-      @media (max-width: 768px) {
-        flex-direction: row;
-        align-items: center;
-        max-width: none;
-        min-width: 0;
-
-        h3 {
-          flex: 1;
-        }
-
-        .nav-card__icon-plain {
-          margin-top: 0;
-          padding-top: 0;
-          margin-left: 1rem;
-          flex-shrink: 0;
-        }
-      }
-    }
-  }
-
   #at-a-glance {
     background-color: var(--panel-background);
     border-bottom: 4px solid var(--primary-colour);
@@ -808,238 +653,6 @@ body > main > article.plain-text {
     }
   }
 
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    justify-items: center;
-    align-items: stretch;
-    gap: 1rem;
-
-    @media (max-width: 576px) {
-      grid-template-columns: repeat(1, 90%);
-      justify-content: center;
-    }
-
-    .card {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px color-mix(in srgb, var(--shadow-colour) 50%, transparent);
-      transition: 0.2s;
-
-      &:hover {
-        transform: translateY(-3px);
-        box-shadow: 8px 12px 29px -3px color-mix(in srgb, var(--shadow-colour) 40%, transparent);
-      }
-
-      @media (max-width: 576px) {
-        max-width: 300px;
-      }
-
-      /* The whole card is the link (a stretched link), so ring the card. */
-      &:has(.stretched-link:focus-visible) {
-        outline: 3px solid var(--focus-ring-colour);
-        outline-offset: 3px;
-      }
-
-      > div {
-        flex: 1;
-        padding: 1rem 1rem 0 1rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        min-height: 180px;
-
-        > a {
-          margin-bottom: 2rem;
-          color: var(--primary-colour);
-        }
-      }
-
-      p {
-        display: flex;
-        justify-content: space-between;
-      }
-    }
-
-    .resource-card__img {
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-      border-radius: 10px 10px 0 0;
-    }
-  }
-
-  .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-    margin-top: 2rem;
-
-    a {
-      display: inline-block;
-      width: 250px;
-      max-width: 100%;
-      text-align: center;
-      background: var(--primary-colour);
-      color: var(--text-on-primary) !important;
-      padding: 14px 28px;
-      border-radius: 10px;
-      text-decoration: none !important;
-      font-weight: 600;
-      transition: 0.2s;
-
-      &:hover {
-        background: color-mix(in srgb, var(--primary-colour), black 15%);
-        text-decoration: none;
-      }
-    }
-  }
-
-  .flex-section .buttons,
-  .two-column .buttons {
-    flex-direction: column;
-    align-items: stretch;
-    margin-top: 1.5rem;
-  }
-
-  .flex-section .buttons a,
-  .two-column .buttons a {
-    max-width: none;
-    width: 100%;
-  }
-
-  .flex-section {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3rem;
-
-    @media (max-width: 768px) {
-      flex-direction: column;
-    }
-  }
-
-  .text-content {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .video-content {
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
-
-    @media (max-width: 768px) {
-      justify-content: center;
-      order: -1;
-    }
-
-    img {
-      width: 100%;
-      max-width: 320px;
-      height: auto;
-      display: block;
-      border-radius: 16px;
-
-      @media (max-width: 768px) {
-        aspect-ratio: 3 / 2;
-        object-fit: cover;
-        object-position: top;
-        max-width: 100%;
-        margin: 0 auto;
-      }
-    }
-
-    iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      height: auto;
-      border-radius: 16px;
-      border: none;
-    }
-  }
-
-  /* "Text and actions": paste the Buttons block into the right column (choose "Another content block"). The buttons
-     column has a fixed width, so the buttons are the same width in every group, starts level with the text, and on
-     phones comes after the text (the media column goes first, buttons do not). */
-  .flex-section .video-content:has(> .buttons) {
-    justify-content: flex-end;
-    align-items: flex-start;
-
-    @media (max-width: 768px) {
-      order: 0;
-      justify-content: stretch;
-    }
-
-    > .buttons {
-      flex: 0 1 280px;
-      margin-top: 0;
-
-      @media (max-width: 768px) {
-        flex: 1;
-      }
-    }
-  }
-
-  .two-column {
-    display: flex;
-    align-items: flex-start;
-    gap: 2rem;
-
-    @media (max-width: 768px) {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 769px) {
-      &.two-column--flipped {
-        flex-direction: row-reverse;
-      }
-    }
-  }
-
-  .two-column__media {
-    flex: 0.8 1 0;
-    min-width: 0;
-  }
-
-  .two-column__content {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  .two-column__media img,
-  .two-column__media iframe {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-  }
-
-  .two-column__media iframe {
-    aspect-ratio: 16 / 9;
-    border: none;
-  }
-
-  @media (min-width: 769px) {
-    .two-column__media {
-      margin-top: 1.5rem;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .two-column__media img {
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
-      object-position: top;
-      margin: 0 auto;
-    }
-  }
-
   .figure-block {
     margin: 1rem 0;
 
@@ -1084,10 +697,1031 @@ body > main > article.plain-text {
      ============================================================ */
 }
 
-/* Blocks and template layouts. They sit on the base rules above and read the theme through --primary-colour and --secondary-colour. */
-#page-container .main-grid.no-toc {
-  grid-template-columns: 1fr;
+/* Page layout: the content column is always the same width and centred. Text is 568px wide: 600px less 16px of padding each side.
+   A contents nav sits in the left margin when the screen is wide enough (600px column + two 262px margins = 1124px, plus room for a scrollbar),
+   otherwise it stacks above the content. */
+#page-container .main-grid {
+  display: block;
+  max-width: 600px;
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
+/* Directory pages (tiles, pathway cards) can be wider because each column in them is narrower than 450px, so lines of text stay under about 85 characters.
+   960px = two 450px columns, a 24px gap and 16px of padding each side. */
+#page-container .main-grid.main-grid--wide {
+  max-width: 960px;
+}
+#page-container .main-grid #table-of-contents {
+  margin-bottom: 1rem;
+  position: relative;
+  top: auto;
+}
+@media (min-width: 1140px) {
+  #page-container .main-grid #table-of-contents {
+    float: left;
+    width: 230px;
+    margin: 0 0 0 -262px;
+    position: sticky;
+    top: 110px;
+  }
+}
+/* A narrow text column for pages with no sidebar (the programme page): 600px, full width with padding on tablets and phones. */
+#page-container .standard-container.standard-container--narrow {
+  max-width: 600px;
+}
+#page-container .standard-container--narrow h2 {
+  font-size: var(--heading-2);
+}
+@media (max-width: 768px) {
+  #page-container .standard-container.standard-container--narrow {
+    max-width: 100%;
+  }
+}
+
+/* Banner cap: header banner images are never taller than 250px; width stays responsive */
+#page-container header.header #header-img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+}
+@media (min-width: 577px) {
+  #page-container header.header #header-img {
+    height: 250px;
+  }
+}
+
+/* "Webpage last updated": align with the left edge of the content, not indented 1rem as in the base template. */
+#page-container .timestamp {
+  padding-inline: 0;
+}
+
+/* Phones: leave room under the last line so the floating back to top button never covers text. */
+@media (max-width: 768px) {
+  #page-container {
+    padding-bottom: 6rem;
+  }
+}
+
+/* Icons are Font Awesome. The base template sizes icon images only, so size and colour the icon glyphs the same way. */
+#page-container .data-icon-card i {
+  font-size: 2.5rem;
+  color: var(--primary-colour);
+}
+#page-container .content-display-inner-grid i {
+  justify-self: center;
+  font-size: 6rem;
+  color: var(--primary-colour);
+}
+@media (max-width: 768px) {
+  #page-container .content-display-inner-grid i {
+    order: -1;
+  }
+}
+
+/* Buttons: one .btn for every button and button-like link; modifiers change size and look.
+     .btn            filled in the primary colour
+     .btn--sm        smaller padding (cards, forms)
+     .btn--block     full width of its container
+     .btn--outline   white with a grey border (a second, quieter action next to a primary one)
+     .btn--ghost     small and transparent (toggles)
+   Works on <a>, <button> and <span> (a span inside a card whose whole area is already a link).
+   .btn-group lays buttons out in a row; inside .media-text it stacks them. */
+#page-container .btn {
+  display: inline-block;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 14px 28px;
+  border: 1px solid var(--primary-colour);
+  border-radius: 10px;
+  background: var(--primary-colour);
+  color: var(--text-on-primary) !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: 0.2s;
+}
+#page-container .btn:hover {
+  background: color-mix(in srgb, var(--primary-colour), black 15%);
+  border-color: color-mix(in srgb, var(--primary-colour), black 15%);
+}
+#page-container .btn:focus-visible {
+  outline: 3px solid var(--focus-ring-colour);
+  outline-offset: 3px;
+}
+#page-container .btn--sm {
+  padding: 0.6rem 1.5rem;
+}
+#page-container .btn--block {
+  display: block;
+  width: 100%;
+}
+#page-container .btn--outline {
+  background: #fff;
+  color: var(--card-text-colour) !important;
+  border-color: var(--tile-border-colour);
+}
+#page-container .btn--outline:hover {
+  background: #fff;
+  border-color: var(--secondary-text-colour);
+}
+#page-container .btn--ghost {
+  background: transparent;
+  color: var(--secondary-text-colour) !important;
+  border-color: var(--tile-border-colour);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+}
+#page-container .btn--ghost:hover {
+  background: transparent;
+  border-color: var(--primary-colour);
+  color: var(--primary-colour) !important;
+}
+
+/* Button group: centred, wraps, 250px buttons. --start left-aligns it on desktop; --stack puts one button under another. */
+#page-container .btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+#page-container .btn-group .btn {
+  width: 250px;
+  max-width: 100%;
+}
+@media (min-width: 769px) {
+  #page-container .btn-group.btn-group--start {
+    justify-content: flex-start;
+  }
+}
+#page-container .btn-group.btn-group--stack,
+#page-container .media-text .btn-group {
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 1.5rem;
+}
+#page-container .btn-group.btn-group--stack .btn,
+#page-container .media-text .btn-group .btn {
+  width: 100%;
+  max-width: none;
+}
+
+/* Cards: one .card, built from parts and varied by modifiers. A card with several modifiers inherits from each.
+   Parts      __media  __img  __body  __title  __text  __meta  __facts  __note  __cta  __date  __icon  __number
+   Modifiers  --link     the whole card is one link (an .stretched-link inside it, or the card is the <a>): lifts on hover
+              --row      image or date on the left, text on the right
+              --accent   a primary-colour bar across the top
+              --tint     the secondary colour as background, no shadow
+              --action   icon, text and button stacked; the rows line up across a row of cards
+              --numbered a number, a title and a big icon
+              --tile     image on top and a centred link underneath (directory tiles)
+   .card-grid lays cards out; its modifiers pick the columns. */
+#page-container .card {
+  --card-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+  color: var(--card-text-colour);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--shadow-colour) 25%, transparent);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#page-container a.card {
+  text-decoration: none;
+}
+#page-container .card__media {
+  position: relative;
+  display: block;
+}
+#page-container .card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+#page-container .card__img--banner {
+  height: 150px;
+}
+#page-container .card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem;
+}
+#page-container .card__body h3 {
+  margin: 0 0 0.5rem;
+}
+#page-container .card__title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+#page-container a.card__title {
+  color: var(--primary-colour);
+}
+#page-container .card__text {
+  margin: 0 0 1.25rem;
+  font-weight: 500;
+}
+#page-container .card__body > p:not([class]) {
+  margin: 0 0 1rem;
+}
+#page-container .card small {
+  font-size: 0.85rem;
+}
+/* A row of short facts at the bottom of the card, e.g. "PDF" and "180KB". */
+#page-container .card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25em 0.75em;
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+}
+/* A list of facts, each with an icon. */
+#page-container .card__facts {
+  list-style: none;
+  padding: 0;
+  margin: auto 0 1.25rem;
+}
+#page-container .card__facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+#page-container .card__facts li + li {
+  margin-top: 0.4rem;
+}
+#page-container .card__facts i {
+  color: var(--primary-colour);
+  width: 1rem;
+  text-align: center;
+  margin-top: 0.15rem;
+}
+#page-container .card__note {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--primary-colour) 70%, #000);
+  margin-top: 0.15rem;
+}
+#page-container .card__cta {
+  margin-top: 0.25rem;
+  font-weight: 600;
+  color: var(--primary-colour);
+}
+#page-container .card__cta i {
+  transition: 0.2s;
+}
+#page-container .card__subtitle {
+  color: var(--secondary-text-colour);
+  margin: 0 0 0.5rem;
+}
+#page-container .card__body > .btn {
+  margin-top: auto;
+}
+#page-container .card__meta + .btn {
+  margin-top: 0.75rem;
+}
+/* The date block on an event card. */
+#page-container .card__date {
+  flex: none;
+  width: 4rem;
+  display: grid;
+  text-align: center;
+  background: var(--primary-colour);
+  color: var(--text-on-primary);
+  border-radius: 10px;
+  padding: 0.4rem 0.25rem;
+}
+/* A badge over the image, e.g. "Course". */
+#page-container .card__media > .pill {
+  position: absolute;
+  top: 0.6em;
+  left: 0.6em;
+}
+/* Icon: a primary-colour circle with a glyph in it; --plain is the bare glyph, large. */
+#page-container .card__icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-color: var(--primary-colour);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+#page-container .card__icon i {
+  font-size: 2rem;
+  color: var(--text-on-primary);
+}
+#page-container .card__icon img {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+#page-container .card__icon.card__icon--plain {
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  margin: auto 0 0;
+  padding-top: 1.5rem;
+}
+#page-container .card__icon--plain i {
+  font-size: 4.5rem;
+  color: var(--primary-colour);
+}
+#page-container .card__icon--plain img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+#page-container .card__number {
+  color: var(--primary-colour);
+}
+
+/* --link: the whole card is the link, so it lifts on hover and rings when the link inside has keyboard focus. */
+#page-container .card--link {
+  cursor: pointer;
+}
+#page-container .card--link:hover {
+  transform: translateY(-3px);
+  box-shadow: 8px 12px 29px -3px color-mix(in srgb, var(--shadow-colour) 40%, transparent);
+}
+#page-container .card--link:has(.stretched-link:focus-visible),
+#page-container a.card--link:focus-visible {
+  outline: 3px solid var(--focus-ring-colour);
+  outline-offset: 3px;
+}
+#page-container .card--link:hover .card__cta i {
+  transform: translateX(3px);
+}
+
+/* --row */
+#page-container .card--row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 5rem;
+}
+#page-container .card--row > .card__img {
+  flex: none;
+  width: 72px;
+  height: auto;
+  align-self: stretch;
+}
+#page-container .card--row > .card__date {
+  margin: 0.75rem 0 0.75rem 0.75rem;
+}
+#page-container .card--row .card__body {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  justify-content: center;
+  gap: 0.1rem;
+}
+#page-container .card--row > .card__img + .card__body {
+  padding-left: 0;
+}
+@media (max-width: 576px) {
+  #page-container .card--row > .card__img {
+    width: 64px;
+  }
+}
+
+/* --accent and --tint: the burgundy-topped tinted card. */
+#page-container .card--accent {
+  border-top: 6px solid var(--primary-colour);
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+}
+#page-container .card--tint {
+  background-color: var(--secondary-colour);
+  box-shadow: none;
+}
+#page-container .card--accent:not(.card--tint) {
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--shadow-colour) 25%, transparent);
+}
+
+/* --action: icon, text and button. Where subgrid is supported the three rows are shared by the cards in a row, so the buttons start at the same height. */
+#page-container .card--action {
+  padding: 1.75rem 1.5rem;
+  text-align: left;
+}
+@supports (grid-template-rows: subgrid) {
+  #page-container .card--action {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+  }
+  #page-container .card--action > .btn {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+#page-container .card--action > .btn {
+  margin-top: auto;
+}
+
+/* --numbered */
+#page-container .card--numbered {
+  max-width: 210px;
+  min-width: 185px;
+  padding: 16px;
+}
+#page-container .card--numbered h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--card-text-colour);
+  margin: 0;
+}
+@media (max-width: 768px) {
+  #page-container .card--numbered {
+    flex-direction: row;
+    align-items: center;
+    max-width: none;
+    min-width: 0;
+  }
+  #page-container .card--numbered h3 {
+    flex: 1;
+  }
+  #page-container .card--numbered .card__icon--plain {
+    margin: 0 0 0 1rem;
+    padding-top: 0;
+    flex-shrink: 0;
+  }
+}
+
+/* --tile: the whole card is an <a>; the image zooms on hover. */
+#page-container .card--tile {
+  --card-radius: 20px;
+  display: block;
+  height: 100%;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  transition: 0.4s ease-out;
+}
+#page-container .card--tile .card__media {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  margin: 0;
+}
+#page-container .card--tile .card__img {
+  height: auto;
+  max-width: none;
+  transition: 0.4s ease-out;
+}
+#page-container .card--tile .card__body {
+  justify-content: center;
+  text-align: center;
+  padding: 0 16px;
+  margin-block: 1em;
+}
+#page-container .card--tile .card__title {
+  font-size: 16px;
+  color: var(--primary-colour);
+  text-decoration: underline;
+  transition: 0.2s ease-out;
+}
+#page-container .card--tile:hover .card__title {
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  #page-container .card--tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 8px 14px 28px -4px color-mix(in srgb, var(--shadow-colour) 40%, transparent);
+    background-color: var(--secondary-colour);
+  }
+  #page-container .card--tile:hover .card__img {
+    transform: scale(1.15);
+  }
+}
+#page-container .card--tile:focus-visible {
+  transform: translateY(-4px);
+  background-color: var(--secondary-colour);
+}
+#page-container .card--tile:focus-visible .card__img {
+  transform: scale(1.15);
+}
+
+/* Card grid. Default: as many columns as fit, cards 260px to 300px wide, all the same width in every row.
+   In the 568px text column that is 2 across; on phones 1 across.
+     --2         two equal columns (one on phones)
+     --3         three equal columns (one on tablets and phones)
+     --numbered  185px to 210px columns, centred; --start left-aligns them
+     --capped    columns never wider than 450px (directory pages)
+     --even      every row the same height
+     --list      one column, at most 640px wide (events)
+     --tiles     centred rows of tiles; --columns sets how many per row, each tile is a .card-grid__item */
+#page-container .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  justify-content: start;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin-inline: 0;
+}
+#page-container .card-grid > .card {
+  max-width: 300px;
+  width: 100%;
+}
+#page-container .card-grid.card-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#page-container .card-grid--2 > .card {
+  max-width: none;
+}
+@media (max-width: 576px) {
+  #page-container .card-grid.card-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
+#page-container .card-grid.card-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+#page-container .card-grid--3 > .card {
+  max-width: none;
+}
+#page-container .card-grid.card-grid--numbered {
+  grid-template-columns: repeat(auto-fit, minmax(185px, 210px));
+  justify-content: center;
+  gap: 1.5rem;
+}
+#page-container .card-grid--numbered > .card {
+  max-width: 210px;
+}
+#page-container .card-grid.card-grid--numbered.card-grid--start {
+  justify-content: start;
+}
+#page-container .card-grid.card-grid--2.card-grid--capped {
+  grid-template-columns: repeat(2, minmax(0, 450px));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+@media (max-width: 768px) {
+  #page-container .card-grid.card-grid--3,
+  #page-container .card-grid.card-grid--numbered {
+    grid-template-columns: 1fr;
+  }
+  #page-container .card-grid.card-grid--2.card-grid--capped {
+    grid-template-columns: minmax(0, 450px); /* a single column is never wider than 450px */
+  }
+}
+#page-container .card-grid--even {
+  grid-auto-rows: 1fr;
+}
+#page-container .card-grid.card-grid--list {
+  grid-template-columns: 1fr;
+  max-width: 640px;
+}
+#page-container .card-grid--list > .card {
+  max-width: none;
+}
+#page-container .card-grid.card-grid--tiles {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+#page-container .card-grid__item {
+  width: calc(100% / var(--columns, 3));
+  margin-bottom: 16px;
+  padding: 0 8px;
+  min-width: 215px;
+}
+#page-container .card-grid__item > .card {
+  max-width: none;
+}
+@media (max-width: 768px) {
+  #page-container .card-grid__item {
+    width: 100%;
+    max-width: 450px;
+    min-width: 0;
+    padding-inline: 0;
+  }
+}
+
+/* Media beside text: one .media-text for every "picture and words" layout. Parts: __media and __body, in either order in the HTML
+   (the CSS places them, so the same markup can put the picture on either side).
+     (none)     a picture a little narrower than the text, on the left        (two-column)
+     --flip     the picture on the right
+     --center   even columns, vertically centred, 320px picture                (text and video)
+     --feature  a portrait picture and a heading, for one important document   (featured publication)
+     --intro    page intro: text and a banner picture, in place of the banner image
+     --hero     programme hero: text and a large picture, with a facts strip over it
+     --profile  a small picture and a wide text column                         (educator, provider)
+   On tablets and phones everything stacks; the picture goes first unless the variant puts the text first (intro, hero, or a button group in the media column). */
+#page-container .media-text {
+  --media-col: 0.8fr;
+  --body-col: 1fr;
+  --gap: 2rem;
+  --media-offset: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, var(--media-col)) minmax(0, var(--body-col));
+  grid-template-areas: "media body";
+  gap: var(--gap);
+  align-items: start;
+}
+#page-container .media-text__media {
+  grid-area: media;
+  min-width: 0;
+}
+#page-container .media-text__body {
+  grid-area: body;
+  min-width: 0;
+}
+#page-container .media-text__media img,
+#page-container .media-text__media iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+#page-container .media-text__media iframe {
+  aspect-ratio: 16 / 9;
+  border: none;
+}
+@media (min-width: 769px) {
+  #page-container .media-text__media {
+    margin-top: var(--media-offset);
+  }
+  #page-container .media-text.media-text--flip {
+    grid-template-columns: minmax(0, var(--body-col)) minmax(0, var(--media-col));
+    grid-template-areas: "body media";
+  }
+}
+
+/* --center */
+#page-container .media-text--center {
+  --media-col: 1fr;
+  --gap: 3rem;
+  --media-offset: 0;
+  align-items: center;
+}
+#page-container .media-text--center .media-text__media {
+  justify-self: end;
+  width: 100%;
+}
+#page-container .media-text--center .media-text__media img {
+  max-width: 320px;
+  margin-left: auto;
+  border-radius: 16px;
+}
+/* Text and actions: a button group in the media column. It has a fixed width, starts level with the text and comes after the text on phones. */
+#page-container .media-text__media:has(> .btn-group) {
+  align-self: start;
+  max-width: 280px;
+  justify-self: end;
+}
+#page-container .media-text__media > .btn-group {
+  margin-top: 0;
+}
+
+/* --feature */
+#page-container .media-text--feature {
+  --media-col: 4fr;
+  --body-col: 5fr;
+  --gap: 1.5rem 2rem;
+  --media-offset: 0;
+  margin-block: 1.5rem;
+}
+#page-container .media-text--feature .media-text__media img {
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: 20px;
+}
+#page-container .media-text--feature .media-text__body h3 {
+  margin-top: 0;
+  font-size: var(--heading-2);
+  color: inherit;
+}
+
+/* --intro: text on the left (never wider than 450px), a banner picture on the right. */
+#page-container .media-text--intro {
+  --media-col: 380px;
+  --body-col: 1fr;
+  --gap: 3rem;
+  --media-offset: 0;
+  grid-template-columns: minmax(0, var(--body-col)) minmax(0, var(--media-col));
+  grid-template-areas: "body media";
+  max-width: 960px; /* two 450px columns, a 24px gap and 16px of padding each side */
+  margin-inline: auto;
+  padding: 1.5rem 1rem 0.5rem;
+}
+#page-container .media-text--intro .media-text__body {
+  max-width: 450px;
+}
+#page-container .media-text--intro .media-text__media img {
+  max-height: 250px; /* banner cap, as on every page */
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* --hero: the programme hero. The facts strip (.hero__facts) sits over the bottom of the picture on desktop. */
+#page-container .media-text--hero {
+  --media-col: 1fr;
+  --body-col: 1.5fr;
+  --media-offset: 0;
+  grid-template-columns: minmax(0, var(--body-col)) minmax(0, var(--media-col));
+  grid-template-areas: "body media";
+  justify-items: center;
+}
+/* The section around the hero: positions the facts strip and sets the width. */
+#page-container .hero {
+  max-width: 1140px;
+  margin-inline: auto;
+  position: relative;
+}
+#page-container .media-text--hero .media-text__body {
+  padding-inline: 2rem;
+}
+#page-container .media-text--hero h1 {
+  font-size: var(--heading-1);
+  line-height: 120%;
+  margin-block: 1.5rem;
+}
+#page-container .media-text--hero .media-text__media {
+  width: 100%;
+}
+#page-container .media-text--hero .media-text__media img {
+  height: 415px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+#page-container .hero__logo {
+  width: 60px;
+}
+
+/* --profile */
+#page-container .media-text--profile {
+  --media-col: 1fr;
+  --body-col: 3fr;
+  --media-offset: 0;
+  align-items: center;
+}
+#page-container .media-text--profile .media-text__media {
+  justify-self: center;
+  width: 100%;
+  text-align: center;
+}
+#page-container .media-text--profile .media-text__media img {
+  width: 85%;
+  margin-inline: auto;
+  border-radius: 0;
+  object-fit: contain;
+}
+#page-container .media-text--profile .media-text__body {
+  padding-right: 2rem;
+}
+
+/* The facts strip over the hero: three facts, each with an icon and an optional info callout. */
+#page-container .hero__facts {
+  display: flex;
+  position: absolute;
+  bottom: 35px;
+  width: 100%;
+}
+#page-container .hero__facts-list {
+  display: flex;
+  margin-inline: auto;
+  justify-content: center;
+  list-style: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 0.8rem;
+  border-radius: 20px;
+}
+#page-container .hero__facts-list li {
+  position: relative;
+  display: flex;
+  align-items: start;
+  padding-inline: 2.5rem;
+}
+#page-container .hero__facts-list li:not(:last-child) {
+  border-right: 1px var(--tile-border-colour) solid;
+}
+#page-container .hero__facts-list li > span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#page-container .hero__facts-list i {
+  width: 20px;
+  margin-right: 0.4rem;
+  font-size: 20px;
+  text-align: center;
+  color: var(--primary-colour);
+}
+/* On phones the facts are a plain list under the picture. */
+#page-container .hero__facts-mobile {
+  display: none;
+}
+#page-container .hero__facts-mobile li {
+  position: relative;
+  display: flex;
+  line-height: 1.8rem;
+}
+#page-container .hero__facts-mobile i {
+  width: 22px;
+  margin-right: 12px;
+  font-size: 22px;
+  text-align: center;
+  color: var(--primary-colour);
+  align-self: center;
+}
+
+@media (max-width: 1200px) {
+  #page-container .hero {
+    max-width: 960px;
+  }
+  #page-container .media-text--hero .media-text__body {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 992px) {
+  #page-container .hero {
+    max-width: 750px;
+  }
+  #page-container .hero__facts {
+    position: relative;
+    bottom: 0;
+  }
+  #page-container .hero__facts-list {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  #page-container .hero__facts-list li {
+    padding-inline: 1.5rem;
+    font-size: smaller;
+  }
+}
+
+/* Tablets and phones: stack. */
+@media (max-width: 768px) {
+  #page-container .media-text:not(.media-text--profile) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "media" "body";
+    gap: 1.5rem;
+  }
+  #page-container .media-text--intro,
+  #page-container .media-text--hero,
+  #page-container .media-text:has(.media-text__media > .btn-group) {
+    grid-template-areas: "body" "media";
+  }
+  #page-container .media-text--intro {
+    padding-inline: 1.2rem;
+  }
+  #page-container .hero {
+    max-width: 100%;
+    padding-inline: 1.2rem;
+  }
+  #page-container .media-text--hero .media-text__body {
+    padding-inline: 0;
+  }
+  #page-container .media-text:not(.media-text--profile) .media-text__media img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: top;
+    margin-inline: auto;
+  }
+  #page-container .media-text--feature .media-text__media img {
+    aspect-ratio: 16 / 10;
+  }
+  #page-container .media-text--intro .media-text__media img {
+    aspect-ratio: 16 / 9;
+    object-position: center;
+  }
+  #page-container .media-text--center .media-text__media {
+    justify-self: stretch;
+  }
+  #page-container .media-text--center .media-text__media img {
+    max-width: 100%;
+  }
+  #page-container .media-text__media:has(> .btn-group) {
+    max-width: none;
+  }
+}
+@media (max-width: 576px) {
+  #page-container .media-text--hero .media-text__media img {
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-position: 0% 20%;
+  }
+  #page-container .hero__facts {
+    display: none;
+  }
+  #page-container .hero__facts-mobile {
+    padding-left: 0;
+    list-style-type: none;
+    display: block;
+    margin-top: 2rem;
+  }
+  #page-container .media-text--profile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "media" "body";
+    gap: 1rem;
+  }
+  #page-container .media-text--profile .media-text__body {
+    padding-right: 0;
+  }
+}
+
+/* Subnav: a coloured band whose links go to other pages in the same section, or to sections of one page.
+   The current link carries aria-current="page" and is a shade darker.
+     (none)    under the banner, links to other pages (About, Policies)
+     --sticky  sticks under the navbar, larger links spread across the band, links to sections of this page (programme).
+               ytd-template.js measures .subnav--sticky so anchored sections clear it. */
+#page-container .subnav {
+  width: 100%;
+  background: var(--primary-colour);
+}
+#page-container .subnav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin-block: 0; /* margin-inline is left to .standard-container, which centres the list */
+  padding: 0; /* the links fill the band, so the current page's highlight reaches its full height */
+}
+#page-container .subnav__list li {
+  padding: 0;
+  margin: 0;
+}
+#page-container .subnav a {
+  display: block;
+  padding: 1.3rem 1rem;
+  color: var(--text-on-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+#page-container .subnav a:hover {
+  background: color-mix(in srgb, var(--primary-colour), black 15%);
+}
+#page-container .subnav a[aria-current="page"] {
+  background: color-mix(in srgb, var(--primary-colour), black 25%);
+}
+#page-container .subnav a:focus-visible {
+  outline: 3px solid var(--text-on-primary);
+  outline-offset: -3px;
+}
+
+#page-container .subnav--sticky {
+  position: sticky;
+  top: var(--thinqi-navbar-height, 95px);
+  z-index: 10;
+}
+#page-container .subnav--sticky .subnav__list {
+  justify-content: space-between;
+}
+#page-container .subnav--sticky .subnav__list.standard-container {
+  max-width: 860px;
+}
+#page-container .subnav--sticky a {
+  padding: 0.8rem;
+  font-size: 1.25rem;
+}
+@media (max-width: 1024px) {
+  #page-container .subnav--sticky .subnav__list {
+    justify-content: center;
+    padding-block: 0.5rem;
+  }
+}
+@media (max-width: 992px) {
+  #page-container .subnav--sticky .subnav__list.standard-container {
+    max-width: 750px;
+  }
+  #page-container .subnav--sticky a {
+    padding-block: 0.5rem;
+  }
+}
+@media (max-width: 768px) {
+  #page-container .subnav--sticky .subnav__list.standard-container {
+    max-width: 100%;
+    padding-inline: 1.2rem;
+  }
+}
+@media (max-width: 576px) {
+  #page-container .subnav--sticky {
+    position: relative;
+    top: 0;
+  }
+  #page-container .subnav--sticky a {
+    font-size: 1rem;
+  }
+}
+
+/* Content blocks that stand on their own (no overlap with the families in 10- to 40-). */
+
+/* Key facts: a tinted panel with a grid of labels and values. */
 #page-container .key-facts {
   background: var(--secondary-colour);
   border-radius: 16px;
@@ -1132,6 +1766,9 @@ body > main > article.plain-text {
   border-radius: 10px;
   padding: 0.75rem 1rem;
 }
+
+/* Pills: .pill is a small rounded label. Colour modifiers: --open, --soon, --closed.
+   --badge sits over a card image (position it by putting it in .card__media). --chip is a filter button; .is-on marks the chosen one. */
 #page-container .pill {
   display: inline-block; /* not inline, so an underlined parent (an accordion title) does not underline the pill */
   text-decoration: none;
@@ -1152,117 +1789,36 @@ body > main > article.plain-text {
   background: #eee;
   color: #555;
 }
-/* Contact card: a white card with a coloured top bar and a soft shadow, like the resource and event cards.
-   Name and role on top, then label and value rows. Email and phone are links (mailto: and tel:). */
-#page-container .contact-card {
-  position: relative;
-  overflow: hidden;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
-  padding: calc(1.25rem + 6px) 1.5rem 1.25rem;
-}
-#page-container .contact-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 6px;
-  background: var(--primary-colour);
-}
-#page-container .contact-card h3 {
-  margin: 0 0 0.15rem;
-}
-#page-container .contact-card__role {
-  color: var(--secondary-text-colour);
-  margin: 0;
-}
-#page-container .contact-card__details {
-  margin: 1rem 0 0;
-  border-top: 1px solid var(--tile-border-colour);
-}
-#page-container .contact-card__details > div {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 1rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid var(--tile-border-colour);
-}
-#page-container .contact-card__details > div:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-#page-container .contact-card__details dt {
-  font-weight: 600;
-}
-#page-container .contact-card__details dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-@media (max-width: 420px) {
-  #page-container .contact-card__details > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.1rem;
-  }
-}
-/* Events: each event is one contained card. The whole card is the link (the title), and "Details" is a label inside it. */
-#page-container .event-list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-  max-width: 640px;
-}
-#page-container .event-list li {
-  position: relative;
-  display: flex;
-  gap: 1rem;
+#page-container .pill--badge {
+  background: color-mix(in srgb, var(--primary-colour) 70%, #000);
+  color: #fff;
+  font: 600 0.8rem/1 sans-serif;
+  padding: 0.4em 0.7em;
+  border: 2px solid #fff;
+  display: inline-flex;
+  gap: 0.4em;
   align-items: center;
-  border: 1px solid var(--tile-border-colour);
-  border-radius: 10px;
-  padding: 0.75rem 1rem 0.75rem 0.75rem;
-  box-shadow: 0 4px 8px
-    color-mix(in srgb, var(--shadow-colour) 25%, transparent);
-  transition: 0.2s;
 }
-#page-container .event-list li:hover {
-  transform: translateY(-3px);
-  box-shadow: 8px 12px 29px -3px
-    color-mix(in srgb, var(--shadow-colour) 40%, transparent);
-}
-#page-container .event-list li:has(.stretched-link:focus-visible) {
-  outline: 3px solid var(--focus-ring-colour);
-  outline-offset: 3px;
-}
-#page-container .event__date {
-  flex: none;
-  width: 4rem;
-  display: grid;
-  text-align: center;
-  background: var(--primary-colour);
-  color: var(--text-on-primary);
-  border-radius: 10px;
-  padding: 0.4rem 0.25rem;
-}
-#page-container .event__body {
-  display: grid;
-  gap: 0.1rem;
-  min-width: 0;
-}
-#page-container .event__body > a {
-  color: var(--card-text-colour);
-  text-decoration: none;
-}
-#page-container .event__cta {
-  margin-top: 0.25rem;
-  font-weight: 600;
+#page-container .pill--chip {
+  border: 1px solid var(--primary-colour);
+  background: #fff;
   color: var(--primary-colour);
+  padding: 0.25rem 1rem;
+  font-size: 1rem;
+  font-weight: 400;
+  cursor: pointer;
 }
-#page-container .event__cta i {
-  transition: 0.2s;
+#page-container .pill--chip.is-on {
+  background: var(--primary-colour);
+  color: #fff;
 }
-#page-container .event-list li:hover .event__cta i {
-  transform: translateX(3px);
+#page-container .pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
+
+/* Filter bar: a search box above a row of chips (see ytd-template.js, "Resource filter"). */
 #page-container .filter-bar {
   display: grid;
   gap: 0.75rem;
@@ -1273,23 +1829,53 @@ body > main > article.plain-text {
   border-radius: 10px;
   font-size: 1rem;
 }
-#page-container .chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+
+/* Data list: label and value rows in a <dl> (a contact card's email, phone and hours). */
+#page-container .data-list {
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--tile-border-colour);
 }
-#page-container .chip {
-  border: 1px solid var(--primary-colour);
-  background: #fff;
+#page-container .data-list > div {
+  display: grid;
+  grid-template-columns: var(--label-width, 5.5rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--tile-border-colour);
+}
+#page-container .data-list > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+#page-container .data-list dt {
+  font-weight: 600;
+}
+#page-container .data-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  #page-container .data-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
+/* Numbered list with the numbers in the primary colour. */
+#page-container .numbered-list {
+  list-style: none;
+  counter-reset: num;
+  padding-left: 40px;
+}
+#page-container .numbered-list li {
+  counter-increment: num;
+}
+#page-container .numbered-list li::before {
+  content: counter(num) ". ";
+  font-weight: bold;
   color: var(--primary-colour);
-  border-radius: 999px;
-  padding: 0.25rem 1rem;
-  cursor: pointer;
 }
-#page-container .chip.is-on {
-  background: var(--primary-colour);
-  color: #fff;
-}
+
+/* Clauses: numbered paragraphs for policies. */
 #page-container .clauses {
   counter-reset: c;
   list-style: none;
@@ -1312,650 +1898,6 @@ body > main > article.plain-text {
   margin: 0.25rem 0 0;
 }
 
-/* Layout: the content column is always the same width and centred. Text is 568px wide: 600px less 16px of padding each side.
-   A contents nav sits in the left margin when the screen is wide enough (600px column + two 262px margins = 1124px, plus room for a scrollbar),
-   otherwise it stacks above the content. */
-#page-container .main-grid {
-  display: block;
-  max-width: 600px;
-  margin-inline: auto;
-  padding-inline: 1rem;
-}
-#page-container .main-grid.no-toc {
-  display: block;
-}
-/* Directory pages (tiles, pathway cards) can be wider because each column in them is narrower than 450px, so lines of text stay under about 85 characters.
-   960px = two 450px columns, a 24px gap and 16px of padding each side. */
-#page-container .main-grid.main-grid--wide {
-  max-width: 960px;
-}
-#page-container .main-grid #table-of-contents {
-  margin-bottom: 1rem;
-  position: relative;
-  top: auto;
-}
-@media (min-width: 1140px) {
-  #page-container .main-grid #table-of-contents {
-    float: left;
-    width: 230px;
-    margin: 0 0 0 -262px;
-    position: sticky;
-    top: 110px;
-  }
-}
-
-/* Banner cap: header banner images are never taller than 250px; width stays responsive */
-#page-container header.header #header-img {
-  width: 100%;
-  max-height: 250px;
-  object-fit: cover;
-}
-@media (min-width: 577px) {
-  #page-container header.header #header-img {
-    height: 250px;
-  }
-}
-
-/* Cards: course and resource cards are never narrower than 260px or wider than 300px, and every card is the same width in every row.
-   The row wraps as soon as another 260px card will not fit. In the 568px text column that is 2 across; on phones 1 across. */
-#page-container .content-body .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  justify-content: start;
-  gap: 0.75rem;
-}
-#page-container .content-body .cards-grid .card {
-  max-width: 300px;
-  margin-inline: 0;
-  font-size: 1rem;
-}
-#page-container .content-body .cards-grid .card div {
-  min-height: 11em;
-  padding: 0.75em 0.75em 0;
-}
-#page-container .content-body .cards-grid .card div a {
-  margin-bottom: 1.25em;
-}
-#page-container .content-body .cards-grid .card p {
-  flex-wrap: wrap;
-  gap: 0.25em 0.75em;
-}
-
-/* Resource cards: course media with a badge and a start button, slim cards (thumbnail left) and slim rows (label and value). */
-#page-container .course-media {
-  display: block;
-  position: relative;
-}
-#page-container .course-badge {
-  position: absolute;
-  top: 0.6em;
-  left: 0.6em;
-  background: color-mix(in srgb, var(--primary-colour) 70%, #000);
-  color: #fff;
-  font: 600 0.8rem/1 sans-serif;
-  padding: 0.4em 0.7em;
-  border-radius: 999px;
-  border: 2px solid #fff;
-  display: inline-flex;
-  gap: 0.4em;
-  align-items: center;
-}
-#page-container .course-start {
-  display: block;
-  text-align: center;
-  background: var(--primary-colour);
-  color: #fff;
-  font-weight: 600;
-  padding: 0.6em 1em;
-  border-radius: 10px;
-  margin: 0 0 0.75em;
-}
-#page-container .slim-rows {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-#page-container .slim-rows li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--tile-border-colour);
-}
-#page-container .slim-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-#page-container .slim-card {
-  position: relative;
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  border: 1px solid var(--tile-border-colour);
-  border-radius: 10px;
-  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-}
-#page-container .slim-card img {
-  width: 48px;
-  height: 48px;
-  border-radius: 8px;
-  flex: none;
-}
-#page-container .slim-card span {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-#page-container .slim-card small {
-  font-size: 0.85rem;
-}
-#page-container .slim-card .slim-meta {
-  font-weight: 600;
-  color: color-mix(in srgb, var(--primary-colour) 70%, #000);
-  margin-top: 0.15rem;
-}
-@media (max-width: 576px) {
-  #page-container .slim-cards {
-    grid-template-columns: 1fr;
-  }
-  #page-container .slim-rows li {
-    grid-template-columns: 1fr;
-    gap: 0.1rem;
-  }
-}
-
-/* Slim resource cards: the image is a full-height thumbnail on the left, so there is no empty space above or below it, and cards in a row are the same height whether or not they have a file line. */
-#page-container .slim-cards .slim-card {
-  padding: 0;
-  align-items: stretch;
-  overflow: hidden;
-  min-height: 5rem;
-}
-#page-container .slim-cards .slim-card img {
-  width: 72px;
-  height: auto;
-  align-self: stretch;
-  object-fit: cover;
-  border-radius: 0;
-}
-#page-container .slim-cards .slim-card img + span {
-  padding: 0.6rem 0.75rem 0.6rem 0;
-  justify-content: center;
-}
-@media (max-width: 576px) {
-  #page-container .slim-cards .slim-card img {
-    width: 64px;
-  }
-}
-#page-container .slim-cards {
-  grid-auto-rows: 1fr;
-}
-
-/* Slim cards lift and gain a deeper shadow on hover, like the full resource cards. */
-#page-container .slim-cards .slim-card {
-  transition: 0.2s;
-}
-#page-container .slim-cards .slim-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 8px 12px 29px -3px
-    color-mix(in srgb, var(--shadow-colour) 40%, transparent);
-}
-#page-container .slim-cards .slim-card:has(.stretched-link:focus-visible) {
-  outline: 3px solid var(--focus-ring-colour);
-  outline-offset: 3px;
-}
-
-/* Icons are Font Awesome. The base template sizes icon images only, so size and colour the icon glyphs the same way. */
-#page-container .nav-card__icon i {
-  font-size: 2rem;
-  color: var(--text-on-primary);
-}
-#page-container .nav-card__icon-plain i {
-  font-size: 4.5rem;
-  color: var(--primary-colour);
-}
-#page-container .data-icon-card i {
-  font-size: 2.5rem;
-  color: var(--primary-colour);
-}
-#page-container .content-display-inner-grid i {
-  justify-self: center;
-  font-size: 6rem;
-  color: var(--primary-colour);
-}
-@media (max-width: 768px) {
-  #page-container .content-display-inner-grid i {
-    order: -1;
-  }
-}
-
-/* Navigation tiles (directory cards): an image on top, a link below. --columns sets how many sit in a row (default 3). */
-#page-container .navigation-row {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-#page-container .navigation-item {
-  width: calc(100% / var(--columns, 3));
-  margin-bottom: 16px;
-  padding: 0 8px;
-  min-width: 215px;
-}
-@media (max-width: 768px) {
-  #page-container .navigation-item {
-    width: 100%;
-    max-width: 450px;
-    min-width: 0;
-    padding-inline: 0;
-  }
-}
-#page-container .navigation-item a {
-  box-shadow: none !important;
-  text-shadow: none !important;
-  text-decoration: none !important;
-}
-#page-container .navigation-tile {
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-  border-radius: 20px;
-  overflow: hidden;
-  transition: 0.4s ease-out;
-  height: 100%;
-  cursor: pointer;
-  background: #fff;
-}
-#page-container .navigation-card-anchor {
-  display: block;
-  height: 100%;
-  border-radius: 20px;
-}
-#page-container .navigation-card-anchor:focus-visible {
-  outline: 3px solid var(--primary-colour);
-  outline-offset: 3px;
-}
-#page-container .navigation-tile figure {
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-  border-radius: 20px 20px 0 0;
-  display: flex;
-  justify-content: center;
-}
-#page-container .navigation-tile figure.organisation-tile-image img {
-  height: auto !important;
-  width: 100% !important;
-  max-height: none !important;
-}
-#page-container .navigation-tile figure img {
-  max-width: none !important;
-  transition: 0.4s ease-out;
-  border-radius: 0;
-}
-@media (hover: hover) and (pointer: fine) {
-  #page-container a:hover .navigation-tile img {
-    transform: scale(1.15);
-  }
-}
-#page-container a:focus-visible .navigation-tile img {
-  transform: scale(1.15);
-}
-#page-container .navigation-tile-link {
-  text-decoration: underline;
-  transition: 0.2s ease-out;
-  font-size: 16px !important;
-  text-align: center;
-  font-weight: bold;
-  color: var(--primary-colour);
-}
-#page-container .navigation-tile:hover .navigation-tile-link {
-  text-decoration: none !important;
-}
-#page-container .navigation-tile-text {
-  padding: 0 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin-top: 1em;
-  margin-bottom: 1em;
-}
-
-/* Navigation tiles: the hovered (or keyboard-focused) tile lifts, gets a deeper shadow and tints its background, so it is clear which tile you are on. The image zoom and underline change come from the tile's own CSS. */
-@media (hover: hover) and (pointer: fine) {
-  #page-container .navigation-card-anchor:hover .navigation-tile {
-    transform: translateY(-4px);
-    box-shadow: 8px 14px 28px -4px
-      color-mix(in srgb, var(--shadow-colour) 40%, transparent);
-    background-color: var(--secondary-colour);
-  }
-}
-#page-container .navigation-card-anchor:focus-visible .navigation-tile {
-  transform: translateY(-4px);
-  box-shadow: 8px 14px 28px -4px
-    color-mix(in srgb, var(--shadow-colour) 35%, transparent);
-  background-color: var(--secondary-colour);
-}
-
-/* Buttons: no underline anywhere, and one corner radius (10px). The base template has 15px on the navigation card button. */
-#page-container .nav-card__button,
-#page-container .buttons a {
-  border-radius: 10px;
-  text-decoration: none;
-}
-
-/* Phones: leave room under the last line so the floating back to top button never covers text. */
-@media (max-width: 768px) {
-  #page-container {
-    padding-bottom: 6rem;
-  }
-}
-
-/* Featured publication: media beside text, used to signpost one important document or publication.
-   Rounded image, a heading, a short description, an optional list and one full-width button. */
-#page-container .featured-publication {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-  gap: 1.5rem 2rem;
-  align-items: start;
-  margin-block: 1.5rem;
-}
-#page-container .featured-publication__media img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 5 / 6;
-  object-fit: cover;
-  border-radius: 20px;
-}
-#page-container .featured-publication__content h3 {
-  margin-top: 0;
-  font-size: var(--heading-2);
-  color: inherit;
-}
-#page-container .featured-publication__content .buttons {
-  flex-direction: column;
-  align-items: stretch;
-  margin-top: 1.5rem;
-}
-#page-container .featured-publication__content .buttons a {
-  width: 100%;
-  max-width: none;
-}
-@media (max-width: 768px) {
-  #page-container .featured-publication {
-    grid-template-columns: 1fr;
-  }
-  #page-container .featured-publication__media img {
-    aspect-ratio: 16 / 10;
-  }
-}
-
-/* Page subnav: a coloured band under the banner whose links go to other pages in the same section
-   (the programme page's subnav does the same for sections of one page). The current page is marked
-   with aria-current="page". It has no id of its own, so ytd-template.js does not treat it as the #subnav it measures. */
-#page-container .page-subnav {
-  width: 100%;
-  background: var(--primary-colour);
-}
-#page-container .page-subnav__list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  list-style: none;
-  margin-block: 0;
-  padding-block: 0; /* the links fill the band, so the current page's highlight reaches its full height */
-}
-#page-container .page-subnav__list li {
-  padding: 0;
-  margin: 0;
-}
-#page-container .page-subnav a {
-  display: block;
-  padding: 1.3rem 1rem;
-  color: var(--text-on-primary);
-  font-weight: 700;
-  text-decoration: none;
-}
-#page-container .page-subnav a:hover {
-  background: color-mix(in srgb, var(--primary-colour), black 15%);
-}
-#page-container .page-subnav a[aria-current="page"] {
-  background: color-mix(in srgb, var(--primary-colour), black 25%);
-}
-#page-container .page-subnav a:focus-visible {
-  outline: 3px solid var(--text-on-primary);
-  outline-offset: -3px;
-}
-
-/* "Webpage last updated": align with the left edge of the content, not indented 1rem as in the base template. */
-#page-container .timestamp {
-  padding-inline: 0;
-}
-
-/* Variations that used to be one-off page overrides, now opt-in modifiers. */
-/* Buttons start at the left edge on desktop instead of being centred (the About page). */
-@media (min-width: 769px) {
-  #page-container .buttons.buttons--start {
-    justify-content: flex-start;
-  }
-}
-/* A numbered navigation card grid that starts at the left instead of being centred (the hub home). */
-#page-container .nav-cards-grid.nav-cards-grid--numbered.nav-cards-grid--start {
-  justify-content: start;
-}
-/* A narrow text column for pages with no sidebar (the programme page): 600px, full width with padding on tablets and phones. */
-#page-container .standard-container.standard-container--narrow {
-  max-width: 600px;
-}
-@media (max-width: 768px) {
-  #page-container .standard-container.standard-container--narrow {
-    max-width: 100%;
-  }
-}
-
-/* Info toggle and callout: a small (i) button that opens a short note, used by the programme hero and the pathway filters.
-   ytd-template.js opens and closes it (click, click outside, Escape). The callout is [hidden] until opened.
-   Default: opens above the toggle, left-aligned to the field it sits in. --centered: centred above the toggle. --mobile: full width, opens below. */
-#page-container .pathway-info-toggle {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--primary-colour);
-  font-size: 1rem;
-  line-height: 1;
-  cursor: pointer;
-  display: inline-flex;
-}
-#page-container .pathway-info-toggle:focus-visible {
-  outline: 3px solid var(--focus-ring-colour);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-#page-container .pathway-info-callout {
-  position: absolute;
-  z-index: 5;
-  bottom: calc(100% + 0.3rem);
-  left: 0;
-  width: min(260px, 85vw);
-  background: #fff;
-  border: 1px solid var(--primary-colour);
-  border-radius: 10px;
-  padding: 1rem;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-#page-container .pathway-info-callout strong {
-  display: block;
-  margin-bottom: 0.3rem;
-}
-#page-container .pathway-info-callout[hidden] {
-  display: none;
-}
-#page-container .pathway-info-callout.pathway-info-callout--centered {
-  left: 50%;
-  transform: translateX(-50%);
-}
-#page-container .pathway-info-callout.pathway-info-callout--mobile {
-  top: 100%;
-  bottom: auto;
-  left: 0;
-  right: 0;
-  width: auto;
-  margin-top: 0.3rem;
-  transform: none;
-}
-
-/* Programme page: a hero with a details strip, a sticky section subnav (#subnav), a numbered list, educator and provider
-   cards, participant quotes and an apply button. */
-
-/* Headings in the narrow text column, which has no .content-column around it to size them. */
-#page-container .standard-container--narrow h2 {
-  font-size: var(--heading-2);
-}
-
-/* Hero */
-#page-container .hero {
-  max-width: 1140px;
-  margin-inline: auto;
-  position: relative;
-}
-#page-container .hero__innergrid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 2rem;
-  justify-items: center;
-}
-#page-container .hero__left {
-  padding-inline: 2rem;
-}
-#page-container .hero h1 {
-  font-size: var(--heading-1);
-  line-height: 120%;
-  margin-block: 1.5rem;
-}
-#page-container .hero__logo {
-  width: 60px;
-}
-#page-container .hero__main-image {
-  width: 100%;
-  height: 415px;
-  border-radius: 20px;
-  object-fit: cover;
-}
-/* The details strip: laid over the bottom of the hero on desktop, stacked under it on tablets, a plain list on phones. */
-#page-container .mobile__hero__details {
-  display: none;
-}
-#page-container .desktop__hero__details {
-  display: flex;
-  position: absolute;
-  bottom: 35px;
-  width: 100%;
-}
-#page-container .desktop__hero__details__list {
-  display: flex;
-  margin-inline: auto;
-  justify-content: center;
-  list-style: none;
-  background-color: rgba(255, 255, 255, 0.9);
-  padding: 0.8rem;
-  border-radius: 20px;
-}
-#page-container .desktop__hero__details__list li {
-  position: relative;
-  display: flex;
-  align-items: start;
-  padding-inline: 2.5rem;
-}
-#page-container .desktop__hero__details__list li:not(:last-child) {
-  border-right: 1px var(--tile-border-colour) solid;
-}
-#page-container .desktop__hero__details__list li > span {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-#page-container .desktop__hero__details__list i {
-  width: 20px;
-  margin-right: 0.4rem;
-  font-size: 20px;
-  text-align: center;
-  color: var(--primary-colour);
-}
-#page-container .mobile__hero__details li {
-  position: relative;
-}
-
-/* Section subnav: a sticky band under the navbar whose links go to sections of the same page. ytd-template.js measures #subnav. */
-#page-container #subnav {
-  width: 100%;
-  background-color: var(--primary-colour);
-  position: sticky;
-  top: var(--thinqi-navbar-height, 95px);
-  z-index: 10;
-}
-#page-container .subnav__list {
-  margin: auto;
-  display: flex;
-  flex-wrap: wrap;
-  list-style-type: none;
-  justify-content: space-between;
-  padding-left: 0;
-}
-#page-container .subnav__list.standard-container {
-  max-width: 860px;
-}
-#page-container .subnav__list li {
-  padding: 0.8rem;
-}
-#page-container .subnav__list li a {
-  font-weight: bold;
-  font-size: 1.25rem;
-  text-decoration: none;
-  color: var(--text-on-primary);
-}
-#page-container #subnav li:hover {
-  background-color: color-mix(in srgb, var(--primary-colour), #000 30%);
-}
-#page-container #subnav a:focus-visible {
-  outline: 3px solid var(--text-on-primary);
-  outline-offset: 2px;
-}
-
-/* A numbered list with the numbers in the primary colour. */
-#page-container .numbered-list {
-  list-style: none;
-  counter-reset: num;
-  padding-left: 40px;
-}
-#page-container .numbered-list li {
-  counter-increment: num;
-}
-#page-container .numbered-list li::before {
-  content: counter(num) ". ";
-  font-weight: bold;
-  color: var(--primary-colour);
-}
-
-/* Educator and provider cards: an image beside text. */
-#page-container .educators__card,
-#page-container .provider__innergrid {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: 2rem;
-  place-items: center;
-}
-#page-container .educators__card > img {
-  width: 85%;
-  height: auto;
-}
-#page-container .educators__card__info {
-  padding-right: 2rem;
-}
-#page-container .provider__innergrid > img {
-  width: 100%;
-  object-fit: contain;
-}
 
 /* Participant quotes. */
 #page-container .quotes figcaption {
@@ -1969,222 +1911,102 @@ body > main > article.plain-text {
   margin-bottom: 2rem;
 }
 
-/* A single call-to-action button, as wide as its label. */
-#page-container .cta-button {
-  display: block;
-  width: fit-content;
-  background-color: var(--primary-colour);
-  border: 2px solid var(--primary-colour);
-  color: var(--text-on-primary) !important;
-  border-radius: 10px;
-  padding: 0.6rem 2rem;
-  text-decoration: none !important;
-  text-align: center;
+/* Info toggle and callout: a small (i) button that opens a short note. ytd-template.js opens and closes it (click, click outside, Escape).
+   The callout is [hidden] until opened. Default: opens above the toggle, left-aligned to the field it sits in.
+   --centered: centred above the toggle. --mobile: full width, opens below. */
+#page-container .info-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary-colour);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
 }
-#page-container .cta-button:hover {
-  background-color: color-mix(in srgb, var(--primary-colour), #000 30%);
-  border-color: color-mix(in srgb, var(--primary-colour), #000 30%);
-}
-#page-container .cta-button:focus-visible {
+#page-container .info-toggle:focus-visible {
   outline: 3px solid var(--focus-ring-colour);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
-
-@media (max-width: 1200px) {
-  #page-container .hero {
-    max-width: 960px;
-  }
-  #page-container .hero__left {
-    padding-inline: 0;
-  }
+#page-container .info-callout {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 0.3rem);
+  left: 0;
+  width: min(260px, 85vw);
+  background: #fff;
+  border: 1px solid var(--primary-colour);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
-@media (max-width: 1024px) {
-  #page-container .subnav__list {
-    justify-content: center;
-    padding-block: 0.5rem;
-  }
-}
-@media (max-width: 992px) {
-  #page-container .subnav__list.standard-container,
-  #page-container .hero {
-    max-width: 750px;
-  }
-  #page-container .desktop__hero__details {
-    position: relative;
-    bottom: 0;
-  }
-  #page-container .desktop__hero__details__list {
-    width: 100%;
-    margin-bottom: 0;
-  }
-  #page-container .desktop__hero__details__list li {
-    padding-inline: 1.5rem;
-    font-size: smaller;
-  }
-  #page-container .subnav__list li {
-    padding-block: 0.5rem;
-  }
-}
-@media (max-width: 768px) {
-  #page-container .subnav__list.standard-container,
-  #page-container .hero {
-    max-width: 100%;
-    padding-inline: 1.2rem;
-  }
-  #page-container .educators__card {
-    gap: 1rem;
-    align-items: start;
-  }
-  #page-container .educators__card > img {
-    width: 100%;
-  }
-}
-@media (max-width: 576px) {
-  #page-container .hero__innergrid {
-    grid-template-columns: 1fr;
-  }
-  #page-container .hero__main-image {
-    aspect-ratio: 3 / 2;
-    height: auto;
-    object-position: 0% 20%;
-  }
-  #page-container .desktop__hero__details {
-    display: none;
-  }
-  #page-container .mobile__hero__details {
-    padding-left: 0;
-    list-style-type: none;
-    display: block;
-    margin-top: 2rem;
-  }
-  #page-container .mobile__hero__details li {
-    display: flex;
-    line-height: 1.8rem;
-  }
-  #page-container .mobile__hero__details i {
-    width: 22px;
-    margin-right: 12px;
-    font-size: 22px;
-    text-align: center;
-    color: var(--primary-colour);
-    align-self: center;
-  }
-  #page-container #subnav {
-    position: relative;
-    top: 0;
-  }
-  #page-container .subnav__list li a {
-    font-size: 1rem;
-  }
-  #page-container .provider__innergrid {
-    grid-template-columns: 1fr;
-  }
-  #page-container .provider__innergrid > img {
-    display: none;
-  }
-  #page-container .cta-button {
-    margin-inline: auto;
-  }
-}
-
-/* Find your pathway page: a two-column intro in place of the banner, a collapsible filter panel and pathway cards.
-   The Hide/Show toggle and the info callouts are wired up in ytd-template.js; Apply and Clear are visual only. */
-#page-container .page-intro {
-  max-width: 960px; /* two 450px columns, a 24px gap and 16px of padding each side */
-  margin-inline: auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 3rem;
-  padding: 1.5rem 1rem 0.5rem;
-}
-#page-container .page-intro .page-intro__text {
-  flex: 1;
-  min-width: 0;
-  max-width: 450px;
-}
-#page-container .page-intro .page-intro__image {
-  flex: 0 0 380px;
-}
-#page-container .page-intro .page-intro__image img {
-  width: 100%;
-  height: auto;
-  max-height: 250px; /* banner cap, as on every page */
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 12px;
+#page-container .info-callout strong {
   display: block;
+  margin-bottom: 0.3rem;
 }
-@media (max-width: 768px) {
-  #page-container .page-intro {
-    flex-direction: column;
-    padding-inline: 1.2rem;
-  }
-  #page-container .page-intro .page-intro__image {
-    flex: none;
-    width: 100%;
-  }
+#page-container .info-callout[hidden] {
+  display: none;
+}
+#page-container .info-callout.info-callout--centered {
+  left: 50%;
+  transform: translateX(-50%);
+}
+#page-container .info-callout.info-callout--mobile {
+  top: 100%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  margin-top: 0.3rem;
+  transform: none;
 }
 
-#page-container .pathway-filters__header {
+/* Filters: a heading with a show/hide button over a panel of dropdowns, a checkbox and actions.
+   The button and the panel are wired up by ytd-template.js ("Collapsible panel"); Apply and Clear are visual only. */
+#page-container .filters__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
-#page-container .pathway-filters__header h2 {
+#page-container .filters__header h2 {
   color: var(--primary-colour);
   margin: 0;
 }
-#page-container .pathway-filters__toggle {
-  background: none;
-  border: 1px solid var(--tile-border-colour);
-  border-radius: 10px;
-  padding: 0.5rem 1rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--secondary-text-colour);
-  cursor: pointer;
-}
-#page-container .pathway-filters__toggle:hover {
-  border-color: var(--primary-colour);
-  color: var(--primary-colour);
-}
-#page-container .pathway-filters__toggle:focus-visible {
-  outline: 3px solid var(--focus-ring-colour);
-  outline-offset: 2px;
-}
-#page-container .pathway-filters__panel {
+#page-container .filters__panel {
   background-color: var(--hover-background);
   border-radius: 12px;
   padding: 1.5rem;
   margin-top: 1rem;
 }
-#page-container .pathway-filters__panel[hidden] {
+#page-container .filters__panel[hidden] {
   display: none;
 }
-#page-container .pathway-filters__row {
+#page-container .filters__row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-bottom: 1.25rem;
 }
 @media (max-width: 768px) {
-  #page-container .pathway-filters__row {
+  #page-container .filters__row {
     grid-template-columns: 1fr;
   }
 }
-#page-container .pathway-filter-field {
+#page-container .filters__field {
   position: relative;
 }
-#page-container .pathway-filter-field label {
+#page-container .filters__field label {
   display: flex;
   align-items: center;
   gap: 0.4rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
-#page-container .pathway-filter-field select {
+#page-container .filters__field select {
   width: 100%;
   font-family: inherit;
   font-size: 0.95rem;
@@ -2194,7 +2016,7 @@ body > main > article.plain-text {
   background: #fff;
   color: var(--card-text-colour);
 }
-#page-container .pathway-filters__checkbox {
+#page-container .filters__checkbox {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -2202,108 +2024,11 @@ body > main > article.plain-text {
   cursor: pointer;
   margin-bottom: 1.25rem;
 }
-#page-container .pathway-filters__checkbox input {
+#page-container .filters__checkbox input {
   width: auto;
   accent-color: var(--primary-colour);
 }
-#page-container .pathway-filters__actions {
+#page-container .filters__actions {
   display: flex;
   gap: 1rem;
-}
-#page-container .pathway-filters__actions button {
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  padding: 0.65rem 1.5rem;
-  border-radius: 10px;
-  cursor: pointer;
-}
-#page-container .pathway-filters__apply {
-  background: var(--primary-colour);
-  color: var(--text-on-primary);
-  border: 1px solid var(--primary-colour);
-}
-#page-container .pathway-filters__apply:hover {
-  background: color-mix(in srgb, var(--primary-colour), #000 22%);
-}
-#page-container .pathway-filters__clear {
-  background: #fff;
-  color: var(--card-text-colour);
-  border: 1px solid var(--tile-border-colour);
-}
-#page-container .pathway-filters__clear:hover {
-  border-color: var(--secondary-text-colour);
-}
-
-#page-container .pathway-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 450px));
-  gap: 1.5rem;
-  align-items: stretch;
-}
-@media (max-width: 768px) {
-  #page-container .pathway-cards-grid {
-    grid-template-columns: minmax(0, 450px); /* a single column is never wider than 450px */
-  }
-}
-#page-container .pathway-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
-}
-#page-container .pathway-card__img {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-  display: block;
-}
-#page-container .pathway-card__body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem 1.5rem;
-}
-#page-container .pathway-card__body h3 {
-  margin: 0 0 0.5rem;
-}
-#page-container .pathway-card__body p {
-  margin: 0 0 1rem;
-}
-#page-container .pathway-card__meta {
-  list-style: none;
-  padding: 0;
-  margin: auto 0 1.25rem;
-}
-#page-container .pathway-card__meta li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-#page-container .pathway-card__meta li + li {
-  margin-top: 0.4rem;
-}
-#page-container .pathway-card__meta li i {
-  color: var(--primary-colour);
-  width: 1rem;
-  text-align: center;
-  margin-top: 0.15rem;
-}
-#page-container .pathway-card__button {
-  display: block;
-  width: 100%;
-  text-align: center;
-  background: var(--primary-colour);
-  color: var(--text-on-primary) !important;
-  font-weight: 700;
-  text-decoration: none;
-  padding: 0.6rem 1.5rem;
-  border-radius: 10px;
-}
-#page-container .pathway-card__button:hover {
-  background: color-mix(in srgb, var(--primary-colour), #000 22%);
-  text-decoration: none;
 }

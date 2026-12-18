@@ -20,7 +20,7 @@ The pages are mockups only: placeholder content, not connected to any live page,
 | `scripts/` | `build-central.mjs`, `build.mjs`, `set-version.mjs` and `check.mjs` (Node 22, no dependencies). |
 | `docs/` | Authoring rules and the sync workflow. |
 
-The programme and find-your-pathway pages started as copies of live pages with their own CSS. They now use the same central files and a theme like every other page; their blocks are in `src/css/30-programme.css` and `40-pathways.css`.
+The programme and find-your-pathway pages started as copies of live pages with their own CSS. They now use the same central files and a theme like every other page; their pieces are the same `.media-text`, `.card`, `.btn` and `.subnav` families as every other page.
 
 ## Everyday tasks
 
