@@ -348,7 +348,7 @@
      --numbered  185px to 210px columns, centred; --start left-aligns them
      --capped    columns never wider than 450px (directory pages)
      --even      every row the same height
-     --list      one column, at most 640px wide (events)
+     --list      one column, full width of the content column (events)
      --tiles     centred rows of tiles; --columns sets how many per row, each tile is a .card-grid__item */
 #page-container .card-grid {
   display: grid;
@@ -411,7 +411,7 @@
 }
 #page-container .card-grid.card-grid--list {
   grid-template-columns: 1fr;
-  max-width: 640px;
+  max-width: none; /* slim cards run the full width of the content column, one per row */
 }
 #page-container .card-grid--list > .card {
   max-width: none;

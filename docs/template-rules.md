@@ -10,7 +10,7 @@ These apply to `src/css/` and `src/js/` (version in `VERSION`). The block-by-blo
 - **One base class per family, variations as modifiers.** `.btn` + `.btn--sm`, `.card` + `.card--link`, `.media-text` + `.media-text--feature`. A new look is a modifier on the existing base, not a new component; a modifier only changes what differs, and several can be combined. Do not copy a family's base rules into a new class. If something really is a new kind of thing, give it its own block in a new numbered file and list it in [central-reference.md](central-reference.md). A page has no `<style>` and no `<script>` of its own; `check.mjs` fails if it does.
 - **Reduced motion:** the base CSS removes transitions and animation for people who ask for it, and the JS skips smooth scrolling (`scrollBehavior()`). New blocks should do the same.
 - **JS modules** register with `ready(fn)` so the file works in the head or at the end of the body, find their own elements by class or `data-` attribute, and do nothing when those are absent. They use `window.bootstrap` only if it exists.
-- **Pages declare their version** with `data-base-version` on `#page-container`. That one number picks the release of the CSS and JS the page loads.
+- **Pages declare their version** with `data-base-version` on `#page-container`. On a live page that one value picks the release of CSS and JS it loads: a major (`4`) floats to the newest 4.x.x, an exact version (`4.1.0`) pins it. The template pages in this repo load `dist/` from the checkout.
 
 ## Content width (mockups)
 

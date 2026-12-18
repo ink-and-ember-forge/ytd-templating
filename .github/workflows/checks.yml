@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the release tags are needed to check that released files never change
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -16,6 +18,8 @@ jobs:
         run: node scripts/build-central.mjs --check
       - name: Shell header and central CSS/JS links are stamped into every page
         run: node scripts/build.mjs --check
+      - name: Released versions are unchanged
+        run: node scripts/check-tags.mjs
       - name: Links, assets, placeholders, versions, noindex and integrity attributes
         run: node scripts/check.mjs
       - name: CDN integrity hashes match the live files
