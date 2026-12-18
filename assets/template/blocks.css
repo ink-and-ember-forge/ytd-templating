@@ -200,6 +200,11 @@
 #page-container .main-grid.no-toc {
   display: block;
 }
+/* Directory pages (tiles, pathway cards) can be wider because each column in them is narrower than 450px, so lines of text stay under about 85 characters.
+   960px = two 450px columns, a 24px gap and 16px of padding each side. */
+#page-container .main-grid.main-grid--wide {
+  max-width: 960px;
+}
 #page-container .main-grid #table-of-contents {
   margin-bottom: 1rem;
   position: relative;

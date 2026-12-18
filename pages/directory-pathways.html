@@ -107,7 +107,7 @@ body > main > article.plain-text {
   }
 
   .standard-container {
-    max-width: 600px; /* 568px of text plus 16px of padding each side, the same as every template page */
+    max-width: 960px; /* two columns of at most 450px, a 24px gap and 16px of padding each side */
     margin-inline: auto;
 
     @media (max-width: 768px) {
@@ -344,6 +344,7 @@ body > main > article.plain-text {
     .page-intro__text {
       flex: 1;
       min-width: 0;
+      max-width: 450px;
     }
 
     .page-intro__image {
@@ -525,12 +526,12 @@ body > main > article.plain-text {
 
   .pathway-cards-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 450px));
     gap: 1.5rem;
     align-items: stretch;
 
     @media (max-width: 768px) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 450px); /* a single column is never wider than 450px */
     }
   }
 
