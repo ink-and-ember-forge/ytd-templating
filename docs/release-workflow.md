@@ -57,7 +57,7 @@ jsDelivr caches a floating range for up to about 12 hours; purge it at `https://
    Then run `node scripts/check.mjs --online`. It fetches every release from jsDelivr and compares it with `releases.json`; the current version only warns until the tag exists.
 6. To see the published release on real pages, run `node scripts/build.mjs --cdn` and look, then run `node scripts/build.mjs` again before you commit. `--check` and CI reject CDN links in this repo.
 
-After tagging, bump `VERSION` before making any further change to `src/`: the tagged files must stay as they are.
+After tagging, bump `VERSION` before making any further change to `src/`: the tagged files must stay as they are. CI enforces this with `node scripts/check-tags.mjs`: it fails if a tagged release no longer matches `releases.json`, or if `dist/` has changed while `VERSION` still names a tagged release.
 
 ## Putting the files into a real page
 

@@ -28,6 +28,7 @@ The programme and find-your-pathway pages started as copies of live pages with t
 node scripts/build-central.mjs # after editing src/ (then see docs/release-workflow.md)
 node scripts/build.mjs          # after editing shell/header.html, or a page's data-base-version
 node scripts/build.mjs --cdn    # stamp release (jsDelivr) URLs to test a published release; run build.mjs again before committing
+node scripts/check-tags.mjs     # released versions are unchanged (needs the git tags)
 node scripts/check.mjs          # links, assets, placeholders, versions, noindex, integrity attributes
 node scripts/check.mjs --online # as above, plus compare every release on the CDN with releases.json
 ```
