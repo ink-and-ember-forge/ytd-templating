@@ -7,14 +7,16 @@
 // It also stamps the central CSS and JS between
 //   <!-- central:css --> ... <!-- /central:css -->     (in the head)
 //   <!-- central:js -->  ... <!-- /central:js -->      (before the mockup script)
-// The version comes from the page's own data-base-version. A major ("4") floats to the newest 4.x.x release, with no integrity hash;
-// an exact version ("4.0.1") pins that release:
+// In this repo the pages load dist/ from the checkout (a relative path), so they always show the latest code on the branch
+// and can be reviewed, and reverted with git, before a release is tagged. Releases are what live pages load.
+// --cdn stamps the URL a live page would use, built from the page's data-base-version. A major ("4") floats to the newest
+// 4.x.x release, with no integrity hash; an exact version ("4.1.0") pins that release:
 //   https://cdn.jsdelivr.net/gh/<repo>@v<version>/dist/ytd-template.css
 // with the integrity hash recorded in releases.json for that version.
 //
-//   node scripts/build.mjs           rewrite pages
+//   node scripts/build.mjs           rewrite pages (local dist/)
 //   node scripts/build.mjs --check   exit 1 if any page is out of date (used in CI)
-//   node scripts/build.mjs --local   point pages at dist/ in this checkout, to preview before a release is tagged
+//   node scripts/build.mjs --cdn     stamp release URLs, to test a published release on real pages
 //                                    (never commit the result; --check rejects it)
 import fs from "node:fs";
 import path from "node:path";
@@ -22,8 +24,9 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
-const local = process.argv.includes("--local");
-if (local && checkOnly) throw new Error("--local cannot be combined with --check");
+const cdn = process.argv.includes("--cdn");
+const local = !cdn;
+if (cdn && checkOnly) throw new Error("--cdn cannot be combined with --check");
 const REPO = "ink-and-ember-forge/ytd-templating";
 const PAGE_DIRS = ["pages", "library"];
 

@@ -42,9 +42,8 @@ for (const rel of htmlFiles) {
     const url = tag.match(/(?:href|src)=["'](https?:\/\/[^"']+)["']/)?.[1];
     if (!url) continue;
     const integrity = tag.match(/integrity=["']([^"']+)["']/)?.[1];
-    const floatingCentral = url.includes(`/gh/ink-and-ember-forge/ytd-templating@`) && /@\d+\//.test(url);
-    if (!integrity && !floatingCentral) fail(`${rel}: ${url} has no integrity attribute`);
-    else if (integrity) externalResources.set(url, integrity);
+    if (!integrity) fail(`${rel}: ${url} has no integrity attribute`);
+    else externalResources.set(url, integrity);
   }
 
   // Local links, assets and fragments
@@ -83,7 +82,6 @@ const releases = JSON.parse(read("releases.json"));
 const currentVersion = read("VERSION").trim();
 if (!releases[currentVersion]) fail(`releases.json has no entry for VERSION ${currentVersion}; run node scripts/build-central.mjs`);
 const THEMES = ["gwella", "ytydysgu"];
-const centralUrls = new Map(); // url -> version
 for (const rel of htmlFiles.filter((f) => f !== "index.html")) {
   const html = read(rel);
   const container = html.match(/<div id="page-container"[^>]*>/)?.[0];
@@ -102,9 +100,7 @@ for (const rel of htmlFiles.filter((f) => f !== "index.html")) {
     if (marker === undefined) fail(`${rel}: missing the central:${kind} markers`);
     else {
       const url = marker.match(/(?:href|src)="([^"]+)"/)?.[1];
-      if (!url?.startsWith("https://")) fail(`${rel}: central ${kind} must load from the release URL (run node scripts/build.mjs, not --local)`);
-      else if (!url.includes(isMajor ? `@${version}/` : `@v${version}/`)) fail(`${rel}: central ${kind} URL does not match data-base-version ${version}`);
-      else centralUrls.set(url, version);
+      if (!url || /^https?:/.test(url) || !url.endsWith(`dist/ytd-template.${kind}`)) fail(`${rel}: central ${kind} must load dist/ from this repo (run node scripts/build.mjs, not --cdn)`);
     }
   }
   for (const [, css] of html.matchAll(/<style>([\s\S]*?)<\/style>/g)) {
@@ -121,13 +117,25 @@ if (online) {
     const [algorithm, expected] = integrity.split("-");
     const response = await fetch(url);
     if (!response.ok) {
-      // The release being prepared has no tag yet, so its files cannot be fetched; every older release must exist.
-      if (response.status === 404 && centralUrls.get(url) === currentVersion) console.warn(`! ${url} is not published yet (tag v${currentVersion} after merging)`);
-      else fail(`${url}: HTTP ${response.status}`);
+      fail(`${url}: HTTP ${response.status}`);
       continue;
     }
     const actual = crypto.createHash(algorithm).update(Buffer.from(await response.arrayBuffer())).digest("base64");
     if (actual !== expected) fail(`${url}: integrity mismatch (live file is ${algorithm}-${actual})`);
+  }
+  // Every release in releases.json must be served unchanged by the CDN. The one being prepared has no tag yet.
+  for (const [version, hashes] of Object.entries(releases)) {
+    for (const kind of ["css", "js"]) {
+      const url = `https://cdn.jsdelivr.net/gh/ink-and-ember-forge/ytd-templating@v${version}/dist/ytd-template.${kind}`;
+      const response = await fetch(url);
+      if (!response.ok) {
+        if (response.status === 404 && version === currentVersion) console.warn(`! ${url} is not published yet (tag v${currentVersion} after merging)`);
+        else fail(`${url}: HTTP ${response.status}`);
+        continue;
+      }
+      const actual = crypto.createHash("sha384").update(Buffer.from(await response.arrayBuffer())).digest("base64");
+      if (`sha384-${actual}` !== hashes[kind]) fail(`${url}: does not match releases.json (live file is sha384-${actual})`);
+    }
   }
 }
 
