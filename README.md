@@ -43,6 +43,6 @@ A page is one theme, set by `data-theme="gwella"` or `data-theme="ytydysgu"` on 
 ## Conventions
 
 - **Placeholder links** use `href="#placeholder"`. A bare `href="#"` fails the checks, so a forgotten link can't hide among intentional placeholders.
-- **The central CSS and JS** are pinned by `data-base-version` and stamped by `scripts/build.mjs`; never edit those tags by hand.
+- **The central CSS and JS** are chosen by `data-base-version` (a major such as `4` floats; an exact version pins) and stamped by `scripts/build.mjs`; never edit those tags by hand.
 - **CDN resources** (Bootstrap, Font Awesome) are pinned to an exact version and carry `integrity` and `crossorigin` attributes. When you change a version, update the hash; `check.mjs --online` tells you if it's wrong.
 - **New page**: copy an existing one from `pages/`, keep the `shell:header` markers, and add it to the "Which template?" guide and a section in `index.html` with a clear "Use it when" description.

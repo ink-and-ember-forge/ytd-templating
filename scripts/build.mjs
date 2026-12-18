@@ -7,7 +7,8 @@
 // It also stamps the central CSS and JS between
 //   <!-- central:css --> ... <!-- /central:css -->     (in the head)
 //   <!-- central:js -->  ... <!-- /central:js -->      (before the mockup script)
-// The version comes from the page's own data-base-version, so each page pins the release it was written against:
+// The version comes from the page's own data-base-version. A major ("4") floats to the newest 4.x.x release, with no integrity hash;
+// an exact version ("4.0.1") pins that release:
 //   https://cdn.jsdelivr.net/gh/<repo>@v<version>/dist/ytd-template.css
 // with the integrity hash recorded in releases.json for that version.
 //
@@ -39,6 +40,12 @@ const centralTag = (kind, version, dir) => {
   if (local) {
     const href = path.posix.join(path.relative(path.join(root, dir), path.join(root, "dist")).split(path.sep).join("/"), file);
     return kind === "css" ? `<link href="${href}" rel="stylesheet" />` : `<script src="${href}"></script>`;
+  }
+  if (/^\d+$/.test(version)) {
+    // A major version ("4") floats: jsDelivr serves the newest 4.x.x tag. A moving file can't carry an integrity hash.
+    if (!Object.keys(releases).some((v) => v.split(".")[0] === version)) throw new Error(`No ${version}.x.x release in releases.json`);
+    const floating = `https://cdn.jsdelivr.net/gh/${REPO}@${version}/dist/${file}`;
+    return kind === "css" ? `<link href="${floating}" rel="stylesheet" crossorigin="anonymous" />` : `<script src="${floating}" crossorigin="anonymous"></script>`;
   }
   const integrity = releases[version]?.[kind];
   if (!integrity) throw new Error(`No release ${version} in releases.json (run scripts/build-central.mjs for that version)`);

@@ -7,7 +7,19 @@ https://cdn.jsdelivr.net/gh/ink-and-ember-forge/ytd-templating@v4.0.0/dist/ytd-t
 https://cdn.jsdelivr.net/gh/ink-and-ember-forge/ytd-templating@v4.0.0/dist/ytd-template.js
 ```
 
-The version in the URL is the page's own `data-base-version` (on `#page-container`), so a page stays on the release it was written against until someone moves it. jsDelivr serves a public repo's tags, so the repo has to be public.
+The version in the URL is the page's own `data-base-version` (on `#page-container`). jsDelivr serves a public repo's tags, so the repo has to be public.
+
+| `data-base-version` | URL | Behaviour |
+| --- | --- | --- |
+| `4` (the default) | `@4` | Floats: always the newest `4.x.x` release. No `integrity` attribute, because the file changes. |
+| `4.0.1` | `@v4.0.1` | Pinned to that release, with an `integrity` hash from `releases.json`. Use it to freeze a signed-off page. |
+
+**What a release number means.** Pages on a major version pick up every later release of that major, so a release must never break existing page HTML.
+- **Patch (4.0.x):** bug fixes only.
+- **Minor (4.x.0):** visual changes and new blocks or modifiers are allowed, provided every class a page can already use keeps working.
+- **Major (5.0.0):** removed or renamed classes, or changed markup. Pages move to it deliberately (`node scripts/set-version.mjs 5`).
+
+jsDelivr caches a floating range for up to about 12 hours; purge it at `https://purge.jsdelivr.net/gh/ink-and-ember-forge/ytd-templating@4/dist/ytd-template.css` (and `.js`) after a release if it needs to show sooner.
 
 ## Source layout
 

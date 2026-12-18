@@ -42,8 +42,9 @@ for (const rel of htmlFiles) {
     const url = tag.match(/(?:href|src)=["'](https?:\/\/[^"']+)["']/)?.[1];
     if (!url) continue;
     const integrity = tag.match(/integrity=["']([^"']+)["']/)?.[1];
-    if (!integrity) fail(`${rel}: ${url} has no integrity attribute`);
-    else externalResources.set(url, integrity);
+    const floatingCentral = url.includes(`/gh/ink-and-ember-forge/ytd-templating@`) && /@\d+\//.test(url);
+    if (!integrity && !floatingCentral) fail(`${rel}: ${url} has no integrity attribute`);
+    else if (integrity) externalResources.set(url, integrity);
   }
 
   // Local links, assets and fragments
@@ -94,14 +95,15 @@ for (const rel of htmlFiles.filter((f) => f !== "index.html")) {
   if (!THEMES.includes(theme)) fail(`${rel}: #page-container needs data-theme="gwella" or data-theme="ytydysgu" (found ${theme ?? "none"})`);
   if (/\sclass="[^"]*\b(gwella|ytydysgu)\b/.test(container)) fail(`${rel}: the theme is the data-theme attribute now, not a class`);
   const version = container.match(/data-base-version="([^"]*)"/)?.[1];
-  if (!version || !releases[version]) fail(`${rel}: data-base-version "${version}" is not in releases.json`);
+  const isMajor = /^\d+$/.test(version ?? "");
+  if (!version || !(isMajor ? Object.keys(releases).some((v) => v.split(".")[0] === version) : releases[version])) fail(`${rel}: data-base-version "${version}" is not in releases.json`);
   for (const kind of ["css", "js"]) {
     const marker = html.match(new RegExp(`<!-- central:${kind} -->([\\s\\S]*?)<!-- /central:${kind} -->`))?.[1];
     if (marker === undefined) fail(`${rel}: missing the central:${kind} markers`);
     else {
       const url = marker.match(/(?:href|src)="([^"]+)"/)?.[1];
       if (!url?.startsWith("https://")) fail(`${rel}: central ${kind} must load from the release URL (run node scripts/build.mjs, not --local)`);
-      else if (!url.includes(`@v${version}/`)) fail(`${rel}: central ${kind} URL does not match data-base-version ${version}`);
+      else if (!url.includes(isMajor ? `@${version}/` : `@v${version}/`)) fail(`${rel}: central ${kind} URL does not match data-base-version ${version}`);
       else centralUrls.set(url, version);
     }
   }
