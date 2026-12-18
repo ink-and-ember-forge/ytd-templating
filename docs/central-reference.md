@@ -53,7 +53,7 @@ Parts: `__media` (wraps an image so a badge can sit on it), `__img` (`--banner` 
 | `--numbered` | 185-210px columns, centred; add `--start` to left-align |
 | `--capped` | With `--2`: columns never wider than 450px |
 | `--even` | Every row the same height |
-| `--list` | One column, at most 640px |
+| `--list` | One column, full width of the content column |
 | `--tiles` | Centred rows of `.card-grid__item`; `style="--columns: 3"` sets tiles per row |
 
 ## Media beside text

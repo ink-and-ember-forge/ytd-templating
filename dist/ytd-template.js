@@ -1,4 +1,4 @@
-// YTD template JS · version 4.0.0
+// YTD template JS · version 4.0.1
 (function () {
 "use strict";
 
