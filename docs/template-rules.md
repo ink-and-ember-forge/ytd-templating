@@ -8,3 +8,9 @@ These come from the base template files (`assets/template/template.css` and `tem
 - **Neutral colours are named for what they are used for** (for example `--tile-border-colour`), not for the colour.
 - **Reduced motion:** the base CSS removes transitions and animation for people who ask for it, and the JS skips smooth scrolling. New blocks should do the same.
 - **Pages declare their base version** with `data-base-version` on `#page-container`; `scripts/check.mjs` fails if it does not match the template files.
+
+## Content width (mockups)
+
+- **Text is 568px wide.** `.main-grid` is capped at 600px in `assets/template/blocks.css`: 568px of text plus 16px of padding each side. The contents nav hangs in the left margin from 1140px wide screens and stacks above the content below that. The width explorer page (`pages/resources-width.html`) lets you compare other widths.
+- **Cards are 260px to 300px wide**, every card the same width, and a row wraps as soon as another 260px card will not fit (2 across in the text column, 1 across on phones).
+- Banners, breadcrumbs and the subnav bands are wider than the text on purpose.

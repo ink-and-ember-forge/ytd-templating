@@ -32,10 +32,10 @@
 <summary><span>Content width</span><span class="mock-width__value" aria-hidden="true"></span></summary>
 <div class="mock-width__body">
 <div class="mock-width__presets" role="group" aria-label="Preset widths">
-<button type="button" data-width="640">640</button><button type="button" data-width="760">760</button><button type="button" data-width="860">860 (now)</button><button type="button" data-width="960">960</button><button type="button" data-width="1080">1080</button><button type="button" data-width="1200">1200</button>
+<button type="button" data-width="600">600 (now)</button><button type="button" data-width="640">640</button><button type="button" data-width="760">760</button><button type="button" data-width="860">860</button><button type="button" data-width="960">960</button><button type="button" data-width="1080">1080</button><button type="button" data-width="1200">1200</button>
 </div>
 <label for="mock-width-range">Column width in pixels, including its 16px side padding</label>
-<input type="range" id="mock-width-range" min="600" max="1400" step="10" value="860" />
+<input type="range" id="mock-width-range" min="600" max="1400" step="10" value="600" />
 <p class="mock-width__readout" aria-live="polite"></p>
 </div>
 </details>
@@ -54,8 +54,5 @@
 #page-container .slim-card .slim-meta{font-weight:600;color:color-mix(in srgb, var(--primary-colour) 70%, #000);margin-top:.15rem}
 @media (max-width:576px){#page-container .slim-cards{grid-template-columns:1fr}}
 @media (max-width:576px){#page-container .slim-rows li{grid-template-columns:1fr;gap:.1rem}}
-/* Width explorer: cards are 260px to 300px wide. Rows wrap as soon as another 260px card won't fit, then the cards in the row grow up to 300px. */
-#page-container .content-body .cards-grid{display:flex;flex-wrap:wrap;justify-content:flex-start}
-#page-container .content-body .cards-grid .card{flex:1 1 260px;min-width:min(260px,100%);max-width:300px;font-size:1rem;margin-inline:0}
 </style>
 </body></html>

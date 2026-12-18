@@ -89,8 +89,13 @@ h5 {
 /* UTILS */
 
 .standard-container {
-  max-width: 860px;
+  max-width: 600px; /* 568px of text plus 16px of padding each side, the same as every template page */
   margin-inline: auto;
+}
+
+/* The subnav band stays wider than the text so its seven links fit on one line. */
+#subnav__list.standard-container {
+  max-width: 860px;
 }
 
 .crimson-color {
@@ -403,7 +408,7 @@ h5 {
 
 /* ── Tablet: ≤ 992px ── */
 @media (max-width: 992px) {
-  .standard-container,
+  #subnav__list.standard-container,
   #hero-section {
     max-width: 750px;
   }
