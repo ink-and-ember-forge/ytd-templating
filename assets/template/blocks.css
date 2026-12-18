@@ -66,19 +66,57 @@
   background: #eee;
   color: #555;
 }
+/* Contact card: a white card with a coloured top bar and a soft shadow, like the resource and event cards.
+   Name and role on top, then label and value rows. Email and phone are links (mailto: and tel:). */
 #page-container .contact-card {
-  border: 1px solid var(--tile-border-colour);
+  position: relative;
+  overflow: hidden;
+  background: #fff;
   border-radius: 12px;
-  padding: 1rem 1.5rem;
-  max-width: 520px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  padding: calc(1.25rem + 6px) 1.5rem 1.25rem;
 }
-#page-container .contact-card ul {
-  padding-left: 1.25rem;
-  margin: 0;
+#page-container .contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--primary-colour);
+}
+#page-container .contact-card h3 {
+  margin: 0 0 0.15rem;
 }
 #page-container .contact-card__role {
   color: var(--secondary-text-colour);
-  margin-top: 0;
+  margin: 0;
+}
+#page-container .contact-card__details {
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--tile-border-colour);
+}
+#page-container .contact-card__details > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--tile-border-colour);
+}
+#page-container .contact-card__details > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+#page-container .contact-card__details dt {
+  font-weight: 600;
+}
+#page-container .contact-card__details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  #page-container .contact-card__details > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
 }
 /* Events: each event is one contained card. The whole card is the link (the title), and "Details" is a label inside it. */
 #page-container .event-list {
