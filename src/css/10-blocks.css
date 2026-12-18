@@ -1,4 +1,4 @@
-/* Blocks and template layouts prototyped in these mockups. Loaded after template.css; not part of the ytd-tooling base. */
+/* Blocks and template layouts. They sit on the base rules above and read the theme through --primary-colour and --secondary-colour. */
 #page-container .main-grid.no-toc {
   grid-template-columns: 1fr;
 }
@@ -58,11 +58,11 @@
   background: #dff3e3;
   color: #14602a;
 }
-.pill--soon {
+#page-container .pill--soon {
   background: #fff0cf;
   color: #7a5200;
 }
-.pill--closed {
+#page-container .pill--closed {
   background: #eee;
   color: #555;
 }
@@ -295,6 +295,91 @@
   gap: 0.25em 0.75em;
 }
 
+/* Resource cards: course media with a badge and a start button, slim cards (thumbnail left) and slim rows (label and value). */
+#page-container .course-media {
+  display: block;
+  position: relative;
+}
+#page-container .course-badge {
+  position: absolute;
+  top: 0.6em;
+  left: 0.6em;
+  background: color-mix(in srgb, var(--primary-colour) 70%, #000);
+  color: #fff;
+  font: 600 0.8rem/1 sans-serif;
+  padding: 0.4em 0.7em;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+}
+#page-container .course-start {
+  display: block;
+  text-align: center;
+  background: var(--primary-colour);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6em 1em;
+  border-radius: 10px;
+  margin: 0 0 0.75em;
+}
+#page-container .slim-rows {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#page-container .slim-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--tile-border-colour);
+}
+#page-container .slim-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+#page-container .slim-card {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid var(--tile-border-colour);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+#page-container .slim-card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  flex: none;
+}
+#page-container .slim-card span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#page-container .slim-card small {
+  font-size: 0.85rem;
+}
+#page-container .slim-card .slim-meta {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--primary-colour) 70%, #000);
+  margin-top: 0.15rem;
+}
+@media (max-width: 576px) {
+  #page-container .slim-cards {
+    grid-template-columns: 1fr;
+  }
+  #page-container .slim-rows li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
 /* Slim resource cards: the image is a full-height thumbnail on the left, so there is no empty space above or below it, and cards in a row are the same height whether or not they have a file line. */
 #page-container .slim-cards .slim-card {
   padding: 0;
@@ -358,6 +443,95 @@
   #page-container .content-display-inner-grid i {
     order: -1;
   }
+}
+
+/* Navigation tiles (directory cards): an image on top, a link below. --columns sets how many sit in a row (default 3). */
+#page-container .navigation-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#page-container .navigation-item {
+  width: calc(100% / var(--columns, 3));
+  margin-bottom: 16px;
+  padding: 0 8px;
+  min-width: 215px;
+}
+@media (max-width: 768px) {
+  #page-container .navigation-item {
+    width: 100%;
+    max-width: 450px;
+    min-width: 0;
+    padding-inline: 0;
+  }
+}
+#page-container .navigation-item a {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+}
+#page-container .navigation-tile {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.4s ease-out;
+  height: 100%;
+  cursor: pointer;
+  background: #fff;
+}
+#page-container .navigation-card-anchor {
+  display: block;
+  height: 100%;
+  border-radius: 20px;
+}
+#page-container .navigation-card-anchor:focus-visible {
+  outline: 3px solid var(--primary-colour);
+  outline-offset: 3px;
+}
+#page-container .navigation-tile figure {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  justify-content: center;
+}
+#page-container .navigation-tile figure.organisation-tile-image img {
+  height: auto !important;
+  width: 100% !important;
+  max-height: none !important;
+}
+#page-container .navigation-tile figure img {
+  max-width: none !important;
+  transition: 0.4s ease-out;
+  border-radius: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  #page-container a:hover .navigation-tile img {
+    transform: scale(1.15);
+  }
+}
+#page-container a:focus-visible .navigation-tile img {
+  transform: scale(1.15);
+}
+#page-container .navigation-tile-link {
+  text-decoration: underline;
+  transition: 0.2s ease-out;
+  font-size: 16px !important;
+  text-align: center;
+  font-weight: bold;
+  color: var(--primary-colour);
+}
+#page-container .navigation-tile:hover .navigation-tile-link {
+  text-decoration: none !important;
+}
+#page-container .navigation-tile-text {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 1em;
+  margin-bottom: 1em;
 }
 
 /* Navigation tiles: the hovered (or keyboard-focused) tile lifts, gets a deeper shadow and tints its background, so it is clear which tile you are on. The image zoom and underline change come from the tile's own CSS. */
@@ -431,7 +605,7 @@
 
 /* Page subnav: a coloured band under the banner whose links go to other pages in the same section
    (the programme page's subnav does the same for sections of one page). The current page is marked
-   with aria-current="page". It has no id of its own, so template.js does not treat it as the #subnav it measures. */
+   with aria-current="page". It has no id of its own, so ytd-template.js does not treat it as the #subnav it measures. */
 #page-container .page-subnav {
   width: 100%;
   background: var(--primary-colour);
@@ -469,4 +643,25 @@
 /* "Webpage last updated": align with the left edge of the content, not indented 1rem as in the base template. */
 #page-container .timestamp {
   padding-inline: 0;
+}
+
+/* Variations that used to be one-off page overrides, now opt-in modifiers. */
+/* Buttons start at the left edge on desktop instead of being centred (the About page). */
+@media (min-width: 769px) {
+  #page-container .buttons.buttons--start {
+    justify-content: flex-start;
+  }
+}
+/* A numbered navigation card grid that starts at the left instead of being centred (the hub home). */
+#page-container .nav-cards-grid.nav-cards-grid--numbered.nav-cards-grid--start {
+  justify-content: start;
+}
+/* A narrow text column for pages with no sidebar (the programme page): 600px, full width with padding on tablets and phones. */
+#page-container .standard-container.standard-container--narrow {
+  max-width: 600px;
+}
+@media (max-width: 768px) {
+  #page-container .standard-container.standard-container--narrow {
+    max-width: 100%;
+  }
 }

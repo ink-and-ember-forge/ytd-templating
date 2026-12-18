@@ -1,5 +1,4 @@
-/* Gwella base CSS · version 3.7.0 */
-/* Base styles. Block CSS goes inside #page-container. The Base JS sets --thinqi-navbar-height and --anchor-section-offset; read them, never redeclare them. */
+/* Base styles. Block CSS goes inside #page-container. ytd-template.js sets --thinqi-navbar-height and --anchor-section-offset; read them, never redeclare them. */
 
 html {
   scroll-behavior: smooth;
@@ -19,12 +18,18 @@ html {
   }
 }
 
-.gwella {
+/* The two stylings. A page is only ever one of them, chosen by data-theme on #page-container:
+     <div id="page-container" data-theme="gwella">     burgundy
+     <div id="page-container" data-theme="ytydysgu">   navy
+   Every block reads --primary-colour and --secondary-colour, so a block never needs its own theme rules.
+   With no data-theme the page falls back to Gwella; scripts/check.mjs fails a page that has none. */
+#page-container,
+#page-container[data-theme="gwella"] {
   --primary-colour: #a3195b;
   --secondary-colour: #faf3f7;
 }
 
-.ytydysgu {
+#page-container[data-theme="ytydysgu"] {
   --primary-colour: #325083;
   --secondary-colour: #f3f6fb;
 }

@@ -12,7 +12,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Shell header is stamped into every page
+      - name: dist/ and releases.json are built from src/
+        run: node scripts/build-central.mjs --check
+      - name: Shell header and central CSS/JS links are stamped into every page
         run: node scripts/build.mjs --check
       - name: Links, assets, placeholders, versions, noindex and integrity attributes
         run: node scripts/check.mjs
