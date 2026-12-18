@@ -4,14 +4,26 @@
 // A shell file can include shell/theme-switcher.html with {{theme-switcher}}.
 // Everything below the header stays in each page, so pages remain standalone HTML.
 //
+// It also stamps the central CSS and JS between
+//   <!-- central:css --> ... <!-- /central:css -->     (in the head)
+//   <!-- central:js -->  ... <!-- /central:js -->      (before the mockup script)
+// The version comes from the page's own data-base-version, so each page pins the release it was written against:
+//   https://cdn.jsdelivr.net/gh/<repo>@v<version>/dist/ytd-template.css
+// with the integrity hash recorded in releases.json for that version.
+//
 //   node scripts/build.mjs           rewrite pages
 //   node scripts/build.mjs --check   exit 1 if any page is out of date (used in CI)
+//   node scripts/build.mjs --local   point pages at dist/ in this checkout, to preview before a release is tagged
+//                                    (never commit the result; --check rejects it)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
+const local = process.argv.includes("--local");
+if (local && checkOnly) throw new Error("--local cannot be combined with --check");
+const REPO = "ink-and-ember-forge/ytd-templating";
 const PAGE_DIRS = ["pages", "library"];
 
 const readShell = (name) => fs.readFileSync(path.join(root, "shell", `${name}.html`), "utf8").trim();
@@ -19,17 +31,35 @@ const shellContent = (name) =>
   readShell(name).replace(/\{\{([\w-]+)\}\}/g, (_, include) => readShell(include));
 
 const marker = /<!-- shell:([\w-]+) -->[\s\S]*?<!-- \/shell:\1 -->/g;
+const centralMarker = /<!-- central:(css|js) -->[\s\S]*?<!-- \/central:\1 -->/g;
+
+const releases = JSON.parse(fs.readFileSync(path.join(root, "releases.json"), "utf8"));
+const centralTag = (kind, version, dir) => {
+  const file = `ytd-template.${kind}`;
+  if (local) {
+    const href = path.posix.join(path.relative(path.join(root, dir), path.join(root, "dist")).split(path.sep).join("/"), file);
+    return kind === "css" ? `<link href="${href}" rel="stylesheet" />` : `<script src="${href}"></script>`;
+  }
+  const integrity = releases[version]?.[kind];
+  if (!integrity) throw new Error(`No release ${version} in releases.json (run scripts/build-central.mjs for that version)`);
+  const url = `https://cdn.jsdelivr.net/gh/${REPO}@v${version}/dist/${file}`;
+  return kind === "css"
+    ? `<link href="${url}" rel="stylesheet" integrity="${integrity}" crossorigin="anonymous" />`
+    : `<script src="${url}" integrity="${integrity}" crossorigin="anonymous"></script>`;
+};
 
 let stale = 0;
 for (const dir of PAGE_DIRS) {
   for (const name of fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(".html"))) {
     const file = path.join(root, dir, name);
     const html = fs.readFileSync(file, "utf8");
-    // Copies of existing pages have no markers and keep their own header.
-    const next = html.replace(
-      marker,
-      (_, shell) => `<!-- shell:${shell} -->\n${shellContent(shell)}\n<!-- /shell:${shell} -->`,
-    );
+    const version = html.match(/data-base-version="([^"]+)"/)?.[1];
+    const next = html
+      .replace(marker, (_, shell) => `<!-- shell:${shell} -->\n${shellContent(shell)}\n<!-- /shell:${shell} -->`)
+      .replace(centralMarker, (_, kind) => {
+        if (!version) throw new Error(`${dir}/${name}: central:${kind} marker but no data-base-version`);
+        return `<!-- central:${kind} -->${centralTag(kind, version, dir)}<!-- /central:${kind} -->`;
+      });
     if (next === html) continue;
     stale++;
     if (checkOnly) console.error(`out of date: ${dir}/${name}`);

@@ -1,7 +1,7 @@
 // Repo checks, run on every pull request.
 //
 //   node scripts/check.mjs            offline checks
-//   node scripts/check.mjs --online   also verify CDN integrity hashes against the live files
+//   node scripts/check.mjs --online   also verify CDN and release integrity hashes against the live files
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -32,8 +32,8 @@ for (const rel of htmlFiles) {
   // Page-level requirements
   if (!/<meta name="robots" content="noindex/.test(html)) fail(`${rel}: missing noindex meta tag`);
   if (!/<link rel="icon"/.test(html)) fail(`${rel}: missing icon link`);
-  if (html.includes("assets/template/template.css") && !/<!-- shell:[\w-]*header -->/.test(html)) {
-    fail(`${rel}: pages using the base template need a shell header (it carries the theme switcher)`);
+  if (rel !== "index.html" && !/<!-- shell:[\w-]*header -->/.test(html)) {
+    fail(`${rel}: pages need a shell header (it carries the preview theme switch)`);
   }
   if (/href="#"/.test(html)) fail(`${rel}: bare href="#"; use href="#placeholder" for a placeholder link`);
 
@@ -77,20 +77,41 @@ for (const name of fs.readdirSync(path.join(root, "assets/placeholders"))) {
   }
 }
 
-// One base-template version everywhere
-const versions = new Map([
-  ["template.css header", read("assets/template/template.css").match(/^\/\* Gwella base CSS · version (\S+) \*\//)?.[1]],
-  ["template.js header", read("assets/template/template.js").match(/^\/\/ Gwella base JS · version (\S+)/)?.[1]],
-]);
-for (const rel of htmlFiles) {
+// Central CSS and JS: every template page names a theme and a release that exists, and carries no block CSS of its own
+const releases = JSON.parse(read("releases.json"));
+const currentVersion = read("VERSION").trim();
+if (!releases[currentVersion]) fail(`releases.json has no entry for VERSION ${currentVersion}; run node scripts/build-central.mjs`);
+const THEMES = ["gwella", "ytydysgu"];
+const centralUrls = new Map(); // url -> version
+for (const rel of htmlFiles.filter((f) => f !== "index.html")) {
   const html = read(rel);
-  for (const m of html.matchAll(/data-base-version="([^"]*)"/g)) versions.set(`${rel} data-base-version`, m[1]);
-  for (const m of html.matchAll(/<span data-template-version>([^<]*)/g)) versions.set(`${rel} data-template-version`, m[1]);
+  const container = html.match(/<div id="page-container"[^>]*>/)?.[0];
+  if (!container) {
+    fail(`${rel}: no <div id="page-container">; every page uses the template`);
+    continue;
+  }
+  const theme = container.match(/data-theme="([^"]*)"/)?.[1];
+  if (!THEMES.includes(theme)) fail(`${rel}: #page-container needs data-theme="gwella" or data-theme="ytydysgu" (found ${theme ?? "none"})`);
+  if (/\sclass="[^"]*\b(gwella|ytydysgu)\b/.test(container)) fail(`${rel}: the theme is the data-theme attribute now, not a class`);
+  const version = container.match(/data-base-version="([^"]*)"/)?.[1];
+  if (!version || !releases[version]) fail(`${rel}: data-base-version "${version}" is not in releases.json`);
+  for (const kind of ["css", "js"]) {
+    const marker = html.match(new RegExp(`<!-- central:${kind} -->([\\s\\S]*?)<!-- /central:${kind} -->`))?.[1];
+    if (marker === undefined) fail(`${rel}: missing the central:${kind} markers`);
+    else {
+      const url = marker.match(/(?:href|src)="([^"]+)"/)?.[1];
+      if (!url?.startsWith("https://")) fail(`${rel}: central ${kind} must load from the release URL (run node scripts/build.mjs, not --local)`);
+      else if (!url.includes(`@v${version}/`)) fail(`${rel}: central ${kind} URL does not match data-base-version ${version}`);
+      else centralUrls.set(url, version);
+    }
+  }
+  for (const [, css] of html.matchAll(/<style>([\s\S]*?)<\/style>/g)) {
+    if (rel.startsWith("pages/") && css.includes("#page-container")) fail(`${rel}: block CSS belongs in src/css/, not inline in the page`);
+  }
+  if (/<script>[\s\S]*?<\/script>/.test(html)) fail(`${rel}: inline script; behaviour belongs in src/js/`);
 }
-const distinct = new Set(versions.values());
-if (distinct.size !== 1) {
-  fail(`base template version differs: ${[...versions].map(([k, v]) => `${k}=${v}`).join(", ")}`);
-}
+const galleryVersion = gallery.match(/<span data-template-version>([^<]*)/)?.[1];
+if (galleryVersion !== currentVersion) fail(`index.html shows template version ${galleryVersion}, VERSION is ${currentVersion}`);
 
 // Optional: compare integrity hashes with what the CDNs serve today
 if (online) {
@@ -98,7 +119,9 @@ if (online) {
     const [algorithm, expected] = integrity.split("-");
     const response = await fetch(url);
     if (!response.ok) {
-      fail(`${url}: HTTP ${response.status}`);
+      // The release being prepared has no tag yet, so its files cannot be fetched; every older release must exist.
+      if (response.status === 404 && centralUrls.get(url) === currentVersion) console.warn(`! ${url} is not published yet (tag v${currentVersion} after merging)`);
+      else fail(`${url}: HTTP ${response.status}`);
       continue;
     }
     const actual = crypto.createHash(algorithm).update(Buffer.from(await response.arrayBuffer())).digest("base64");
