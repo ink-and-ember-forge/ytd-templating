@@ -107,12 +107,8 @@ body > main > article.plain-text {
   }
 
   .standard-container {
-    max-width: 860px;
+    max-width: 960px; /* two columns of at most 450px, a 24px gap and 16px of padding each side */
     margin-inline: auto;
-
-    @media (max-width: 1200px) {
-      max-width: 750px;
-    }
 
     @media (max-width: 768px) {
       max-width: 100%;
@@ -334,24 +330,6 @@ body > main > article.plain-text {
     grid-template-columns: 1fr;
   }
 
-  /* Widens this page's content beyond the default 860px cap, so the
-     two-column programme card grid gets more room per card — less
-     text wrapping, shorter cards. Mirrors the original rule's own
-     breakpoints (750px at ≤1200px, full-width at ≤768px) so this
-     doesn't accidentally win at narrower viewports where those
-     values were intentional — it only widens things beyond 1200px. */
-  .standard-container {
-    max-width: 1100px;
-
-    @media (max-width: 1200px) {
-      max-width: 750px;
-    }
-
-    @media (max-width: 768px) {
-      max-width: 100%;
-    }
-  }
-
   .page-intro {
     display: flex;
     align-items: flex-start;
@@ -366,6 +344,7 @@ body > main > article.plain-text {
     .page-intro__text {
       flex: 1;
       min-width: 0;
+      max-width: 450px;
     }
 
     .page-intro__image {
@@ -547,12 +526,12 @@ body > main > article.plain-text {
 
   .pathway-cards-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 450px));
     gap: 1.5rem;
     align-items: stretch;
 
     @media (max-width: 768px) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 450px); /* a single column is never wider than 450px */
     }
   }
 

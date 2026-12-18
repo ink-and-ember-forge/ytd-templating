@@ -4,8 +4,7 @@
 //   nudged  there is no room for that, so the column is pushed right just enough to keep the contents beside it
 //   above   there is no room at all, so the contents stack above the content
 //   mobile  below 769px the template's own phone layout applies and the width setting is ignored
-const PRESETS = [640, 760, 860, 960, 1080, 1200];
-const CURRENT = 860; // the width the template uses today
+const CURRENT = 600; // the width the template uses: 568px of text plus 16px padding each side
 const TOC_SPACE = 262; // the contents nav is 230px wide and sits 32px from the column edge (see blocks.css)
 const MOBILE_MAX = 768;
 const KEY = "mock-content-width";

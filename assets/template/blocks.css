@@ -188,23 +188,29 @@
   margin: 0.25rem 0 0;
 }
 
-/* Layout: the content column is always the same width and centred.
-   A contents nav sits in the left margin when the screen is wide enough, otherwise it stacks above the content. */
+/* Layout: the content column is always the same width and centred. Text is 568px wide: 600px less 16px of padding each side.
+   A contents nav sits in the left margin when the screen is wide enough (600px column + two 262px margins = 1124px, plus room for a scrollbar),
+   otherwise it stacks above the content. */
 #page-container .main-grid {
   display: block;
-  max-width: 860px;
+  max-width: 600px;
   margin-inline: auto;
   padding-inline: 1rem;
 }
 #page-container .main-grid.no-toc {
   display: block;
 }
+/* Directory pages (tiles, pathway cards) can be wider because each column in them is narrower than 450px, so lines of text stay under about 85 characters.
+   960px = two 450px columns, a 24px gap and 16px of padding each side. */
+#page-container .main-grid.main-grid--wide {
+  max-width: 960px;
+}
 #page-container .main-grid #table-of-contents {
   margin-bottom: 1rem;
   position: relative;
   top: auto;
 }
-@media (min-width: 1380px) {
+@media (min-width: 1140px) {
   #page-container .main-grid #table-of-contents {
     float: left;
     width: 230px;
@@ -226,16 +232,18 @@
   }
 }
 
-/* Cards: course and resource cards are 3 across wherever they appear. Cards shrink with the row (text, padding and height scale with the row width), so the proportions stay the same. 2 across on tablets, 1 across on phones. */
+/* Cards: course and resource cards are never narrower than 260px or wider than 300px, and every card is the same width in every row.
+   The row wraps as soon as another 260px card will not fit. In the 568px text column that is 2 across; on phones 1 across. */
 #page-container .content-body .cards-grid {
-  grid-template-columns: repeat(3, 1fr);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  justify-content: start;
   gap: 0.75rem;
-  justify-content: stretch;
-  container-type: inline-size;
 }
 #page-container .content-body .cards-grid .card {
-  font-size: clamp(0.68rem, 2.7cqw, 1rem);
-  max-width: none;
+  max-width: 300px;
+  margin-inline: 0;
+  font-size: 1rem;
 }
 #page-container .content-body .cards-grid .card div {
   min-height: 11em;
@@ -247,21 +255,6 @@
 #page-container .content-body .cards-grid .card p {
   flex-wrap: wrap;
   gap: 0.25em 0.75em;
-}
-@media (max-width: 768px) {
-  #page-container .content-body .cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 480px) {
-  #page-container .content-body .cards-grid {
-    grid-template-columns: 1fr;
-  }
-  #page-container .content-body .cards-grid .card {
-    font-size: 1rem;
-    max-width: 320px;
-    margin-inline: auto;
-  }
 }
 
 /* Slim resource cards: the image is a full-height thumbnail on the left, so there is no empty space above or below it, and cards in a row are the same height whether or not they have a file line. */
